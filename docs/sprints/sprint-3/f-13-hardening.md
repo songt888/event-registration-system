@@ -31,8 +31,8 @@ Sources: `docs/srs.md` (FR-01, NFR-05, NFR-07, NFR-09), `docs/features.md` (F-13
 
 | Case | Result |
 |---|---|
-| 9 failed attempts for one email inside the window | each 401 `UNAUTHENTICATED`; no lock yet (AC-137) |
-| 10th failed attempt inside the window | 401 `UNAUTHENTICATED`; the email is now locked (AC-137) |
+| 9 failed attempts for one email inside the window | each 401 `INVALID_CREDENTIALS`; no lock yet (AC-137) |
+| 10th failed attempt inside the window | 401 `INVALID_CREDENTIALS`; the email is now locked (AC-137) |
 | 11th attempt inside the window, any password | 429 `TOO_MANY_ATTEMPTS`; no session created (AC-137) |
 | Any further attempt for that email inside the window, wrong password | 429 `TOO_MANY_ATTEMPTS` (AC-138) |
 | Further attempt with the correct password during the lock | 429 `TOO_MANY_ATTEMPTS`, no session row (AC-138) |
@@ -90,7 +90,7 @@ No other endpoint changes.
 
 ## 10. Acceptance criteria
 
-- **AC-137** With a fixed service time, 10 failed logins for one email inside the 15-minute window each return 401 `UNAUTHENTICATED`, and the 11th attempt for that email returns 429 `TOO_MANY_ATTEMPTS`; no session exists for the locked attempts.
+- **AC-137** With a fixed service time, 10 failed logins for one email inside the 15-minute window each return 401 `INVALID_CREDENTIALS` (the F-01 code, TEST-02), and the 11th attempt for that email returns 429 `TOO_MANY_ATTEMPTS`; no session exists for the locked attempts.
 - **AC-138** During the lock, an attempt with the correct password returns 429 and creates no session; at `anchor + 15 min + 1 ms` a login for that email is evaluated normally again, and a new failure anchors a fresh window.
 - **AC-139** A successful login before the lock resets that email's count (9 failures, success, then 10 failures each return 401; only the next attempt gets 429); another email's attempts are never affected by the lock.
 - **AC-140** The committed measurement run on 1,000 seeded events (20 warm-up, 200 measured requests at concurrency 10) records p95 < 500 ms with the script output in the evidence.
@@ -125,3 +125,4 @@ Red: TEST-137, TEST-138's during-lock cases and TEST-139 are committed alone on 
 |---|---|---|---|---|
 | 1.0 | 2026-11-28 | First F-13 contract (#206): D-38 login rate limit (per-email 15-minute window, 429 `TOO_MANY_ATTEMPTS`), NFR-05 measurement procedure, NFR-09 checklist for the new screens; AC-137 to AC-141, TEST-137 to TEST-141; the procedure cases disclosed | A (songt888) | Pending B (stickkersz) |
 | 1.1 | 2026-11-28 | B's review: the lock starts after 10 failures (the 10th failure itself is a 401; the 11th attempt is the first 429), per D-38's wording; TEST-139 is red like TEST-137 (its 429 assertion fails before the implementation); system SDS 2.4 and the FR-01 traceability row added | A (songt888) | B (stickkersz) on #234 |
+| 1.2 | 2026-12-08 | S3-06 (#247), before the red commit: a failed login below the limit returns 401 `INVALID_CREDENTIALS` as F-01 does (TEST-02), not `UNAUTHENTICATED`; sections 4 and 10 corrected to match section 7 ("unchanged 200/401/400 behavior") | A (songt888) | B (stickkersz) on the red PR |
