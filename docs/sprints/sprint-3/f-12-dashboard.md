@@ -125,7 +125,7 @@ Red: TEST-130, TEST-131, TEST-132, TEST-133, TEST-135 and TEST-136 are committed
 
 ## 12. Definition of Done (F-12)
 
-- This contract reviewed by B and merged (with the S3-01 round) before any F-12 red commit (#206); F-10 and F-11 merged before F-12 starts.
+- This contract reviewed by B and merged (with the S3-01 round) before any F-12 red commit (#206); F-10 merged before the F-12 red commit; F-11 merged before the F-12 green commit, which adds TEST-134 (the only test that needs the F-11 route).
 - Red PR reviewed and approved by B, with the failing output recorded on the red commit; then the green PR into the integration branch with the required checks passing.
 - All AC-130 to AC-136 pass; full `npm test` and `npm run test:e2e` pass with counts and the tested commit recorded.
 - Traceability rows for FR-14 and AC-130 to AC-136 filled with the actual test and result.
@@ -137,3 +137,4 @@ Red: TEST-130, TEST-131, TEST-132, TEST-133, TEST-135 and TEST-136 are committed
 |---|---|---|---|---|
 | 1.0 | 2026-11-28 | First F-12 contract (#206): organizer summary route with D-37 counting across own events and the per-event D-36 window, Summary screen; AC-130 to AC-136, TEST-130 to TEST-136; TEST-134 disclosed as added after F-11 | A (songt888) | Pending B (stickkersz) |
 | 1.1 | 2026-11-28 | B's review: each event row carries its own `cancelled` count (D-37, consistent with `totals` and the F-11 report cross-check); system SDS 2.4 added | A (songt888) | B (stickkersz) on #234 |
+| 1.2 | 2026-12-10 | S3-07 (#248), before the red commit: the red tests need only F-10 (check-ins), so red starts before F-11 is merged; F-11 must be merged before green, which adds TEST-134. Red PR goes into `feature/s3-12-dashboard`, not staging. | A (songt888) | B (stickkersz) on the red PR |
