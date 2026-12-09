@@ -30,7 +30,7 @@ Each demonstration runs on the deployed `v1.0.0` (URL on page 1) with synthetic 
 
 | ID | Journey | Features / AC | Role | Start | Expected | Actual on `v1.0.0` |
 |---|---|---|---|---|---|---|
-| J1 | Organizer creates and publishes an event; participant browses, registers, sees it in My registrations after a reload | F-02, F-03, F-04, F-05; AC-06, AC-11, AC-12, AC-17 | Organizer One, Participant One | new event, 2 places | registration ACTIVE, remaining places 1, still listed after reload | [v1.0.0] |
+| J1 | Organizer creates and publishes an event; participant browses, registers, sees it in My registrations after a reload | F-02, F-03, F-04, F-05; AC-06, AC-10, AC-12, AC-17 | Organizer One, Participant One | new event, 2 places | registration ACTIVE, remaining places 1, still listed after reload | [v1.0.0] |
 | J2 | Organizer checks the participant in, opens Attendance and Summary | F-06, F-10, F-11, F-12; AC-110, AC-126, AC-136 | Organizer One | J1 event inside the check-in window | Checked in 1, Not yet checked in 0, the same counts in Summary | [v1.0.0] |
 | J3 | Rule rejection: the event is full (BR-02), and a repeat check-in (BR-08) | F-04, F-10; AC-13, AC-114 | Participant Two, Organizer One | J1 event at capacity | 409 `EVENT_FULL` and 409 `ALREADY_CHECKED_IN`, nothing stored | [v1.0.0] |
 | J4 | Access restriction through the API: participant on an organizer route, another organizer on the attendance report, no session | F-06, F-11, F-12; AC-123, AC-132, AC-135 | Participant One, Organizer Two, anonymous | J1 event | 403 `FORBIDDEN`, 403 `FORBIDDEN`, 401 `UNAUTHENTICATED`; no data in the body | [v1.0.0] |
