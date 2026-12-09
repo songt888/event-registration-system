@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { requireRole, requireSession } from './auth/middleware.js';
 import { jsonBody } from './lib/body.js';
 import { asyncHandler, validationError, zodDetails } from './lib/errors.js';
-import { cancelRegistration, checkInRegistration, getMyRegistration, listEventRegistrations, listMyRegistrations, registerForEvent } from './registrations.service.js';
+import { cancelRegistration, checkInRegistration, getAttendanceReport, getMyRegistration, listEventRegistrations, listMyRegistrations, registerForEvent } from './registrations.service.js';
 
 const idSchema = z.string().uuid();
 const emptyBody = z.object({}).strict();
@@ -87,5 +87,15 @@ registrationsRouter.get(
   asyncHandler(async (req, res) => {
     if (!idSchema.safeParse(req.params.id).success) throw validationError([{ field: 'id', message: 'Invalid event ID' }]);
     res.json(await listEventRegistrations(res.locals.user.id, req.params.id));
+  }),
+);
+
+registrationsRouter.get(
+  '/events/:id/attendance',
+  requireSession,
+  requireRole('ORGANIZER'),
+  asyncHandler(async (req, res) => {
+    if (!idSchema.safeParse(req.params.id).success) throw validationError([{ field: 'id', message: 'Invalid event ID' }]);
+    res.json(await getAttendanceReport(res.locals.user.id, req.params.id, new Date()));
   }),
 );
