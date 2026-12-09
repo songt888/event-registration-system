@@ -201,6 +201,7 @@ The header shows the signed-in user's name and role (from `GET /api/me`) and a L
 | 403 | `FORBIDDEN` | wrong role on a role-restricted route (for any event ID), or a non-owner organizer on an owner-only operation of a PUBLISHED event |
 | 404 | `NOT_FOUND`, `EVENT_NOT_FOUND` | record missing, a DRAFT requested by anyone except its owner (when the caller has the route's role), a hidden CANCELLED event, or another participant's registration |
 | 409 | `EVENT_FULL`, `ALREADY_REGISTERED`, `EVENT_STARTED`, `TIME_CONFLICT`, `ALREADY_PUBLISHED`, `ALREADY_CANCELLED`, `CAPACITY_BELOW_ACTIVE`, `EVENT_HAS_REGISTRATIONS`, `EVENT_NOT_EDITABLE`, `EVENT_NOT_PUBLISHED`, `ALREADY_CLOSED`, `EVENT_CLOSED`, `REGISTRATION_CLOSED` (S2) | a business rule rejects the request; the F-07/F-08/F-09 contracts define each state check and precedence before implementation |
+| 429 | `TOO_MANY_ATTEMPTS` (S3) | 10 failed logins for one email within 15 minutes of the first counted failure (D-38, F-13); every login for that email until the window ends, no session created |
 | 500 | `INTERNAL_ERROR` | unexpected failure; generic message, details logged on the server only, no stack trace |
 
 ### 4.3 Endpoint inventory (S1)
@@ -289,7 +290,7 @@ Identity and role always come from the session on the server. The API never acce
 
 **CSRF stance.** The cookie is `SameSite=Lax`, so browsers do not send it on cross-site `POST` requests. Every state-changing request is a `POST` that must carry `Content-Type: application/json`, which a cross-site HTML form cannot send without a CORS preflight, and the API allows no cross-origin requests. Together these block cross-site request forgery in S1 without a CSRF token. A token is reconsidered if the API ever accepts cross-origin requests.
 
-**Not in S1 (known limitations):** self-registration, password reset, login rate limiting, multiple roles per account. Rate limiting is planned for S3 hardening (F-13).
+**Not in S1 (known limitations):** self-registration, password reset, login rate limiting, multiple roles per account. Rate limiting was added in S3 (F-13, D-38). Its known limitations: anyone who knows an email can lock that account for 15 minutes, and the counter is in-process, so a restart clears every lock and each instance counts alone.
 
 ## 7. Error handling and logging
 - One Express error handler turns known errors (`AppError` with status and code) into the JSON shape in 4.2.
@@ -359,4 +360,5 @@ flowchart LR
 | 1.2 | 2026-11-27 | Lab 7 CR-01 (#134): BR-10 row in 1.3 with the lock order event row, then participant row (extends D-10); `TIME_CONFLICT` in the 4.2 409 codes; TEST-60 in 9 | B (stickkersz), with Claude Code | A (songt888) |
 | 1.3 draft | 2026-11-27 | Issue #200 contract preparation: mark S2 data additions, API error codes, endpoint additions, Event response fields and authorization as planned from D-33..D-35. F-07/F-09 are A's drafts; F-08 remains B-owned. Configuration examples omit connection credentials and seed-password values. No S2 behavior is implemented or verified. | A (songt888) | Pending B (stickkersz) |
 | 1.4 draft | 2026-11-27 | F-08 contract (#200): 409 codes `EVENT_NOT_EDITABLE`, `EVENT_NOT_PUBLISHED`, `ALREADY_CLOSED`; F-08 AC per endpoint in 4.4; F-08 permissions in 5.3. Planned only, nothing implemented. | B (stickkersz) | Pending A (songt888) |
+| 1.5 | 2026-12-08 | F-13 green (#247): 429 `TOO_MANY_ATTEMPTS` in 4.2; rate limiting moved from the S1 limitations to implemented, with the D-38 and in-process counter limitations | A (songt888) | B (stickkersz) on the green PR |
 | 1.6 | 2026-12-10 | F-12 green (#248): section 2.5 marks `GET /api/organizer/summary` and the Summary screen implemented | A (songt888) | B (stickkersz) on the green PR |
