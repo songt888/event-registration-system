@@ -6,6 +6,9 @@ import { expect, test, type Page } from '@playwright/test';
 // the exact totals are asserted by the API test TEST-130. Every seeded organizer has events, so TEST-133's page part
 // replaces the summary response with an empty one; the API side of the empty state is TEST-133 in summary.int.test.ts.
 const MIN = 60 * 1000;
+// 4 days ahead: participant1 already holds F-11's TEST-126 registration at now + 30 min, and BR-10 refuses a second one
+// less than 120 minutes away; no seeded or other spec event of participant1 is near day 4.
+const DAY = 24 * 60 * MIN;
 
 async function signIn(page: Page, email: string) {
   await page.goto('/login');
@@ -33,7 +36,7 @@ test('TEST-136 AC-136 the organizer opens Summary from the navigation, also afte
   await signIn(page, 'organizer1@example.com');
   const title = 'E2E summary ' + randomUUID();
   const created = await page.request.post('/api/events', {
-    data: { title, description: 'Created for the F-12 E2E test.', location: 'Room 302', startsAt: new Date(Date.now() + 30 * MIN).toISOString(), capacity: 5 },
+    data: { title, description: 'Created for the F-12 E2E test.', location: 'Room 302', startsAt: new Date(Date.now() + 4 * DAY).toISOString(), capacity: 5 },
   });
   expect(created.status()).toBe(201);
   const { id } = await created.json();

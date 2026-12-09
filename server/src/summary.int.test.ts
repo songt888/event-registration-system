@@ -1,6 +1,8 @@
 import request, { type Test } from 'supertest';
 import { describe, expect, it } from 'vitest';
 import { createApp } from './app';
+import { organizerSummary } from './events.service';
+import { getAttendanceReport } from './registrations.service';
 import { prisma } from '../test/setup-db';
 import { PASSWORD, createUser, errorBody, insertSession, sidFrom } from '../test/fixtures';
 
@@ -125,6 +127,38 @@ describe('F-12 organizer summary API', () => {
       totals: { ...ZERO, cancelled: 2 },
       events: [row(cancelled, 5, { ...ZERO, cancelled: 2 })],
     });
+  });
+
+  it('TEST-134 AC-134 every summary row and the totals equal the F-11 attendance reports at the same service time', async () => {
+    const o = await signIn('ORGANIZER', 'o@example.com');
+    const ps = await Promise.all([1, 2, 3, 4, 5].map((n) => signIn('PARTICIPANT', `p${n}@example.com`)));
+    // The TEST-131 fixtures: a past event (window ended), a future event and a cancelled event with a check-in.
+    const past = await seedEvent(o.user.id, new Date(Date.now() - 7 * HOUR), 'PUBLISHED', 5, 'Summary past');
+    await insertRegistration(past.id, ps[0].user.id);
+    await insertRegistration(past.id, ps[1].user.id);
+    await insertRegistration(past.id, ps[2].user.id, { checkedInBy: o.user.id });
+    await insertRegistration(past.id, ps[3].user.id, { cancelled: true });
+    const future = await seedEvent(o.user.id, new Date(Date.now() + 1 * DAY), 'PUBLISHED', 5, 'Summary future');
+    await register(future.id, ps[4].cookie);
+    const soon = await seedEvent(o.user.id, new Date(Date.now() + 30 * MIN), 'PUBLISHED', 5, 'Summary cancelled');
+    const r1 = await register(soon.id, ps[0].cookie);
+    await register(soon.id, ps[1].cookie);
+    expect((await request(app).post(`/api/registrations/${r1}/check-in`).set('Cookie', o.cookie).send({})).status).toBe(201);
+    expect((await request(app).post(`/api/events/${soon.id}/cancel`).set('Cookie', o.cookie).send({})).status).toBe(200);
+
+    const now = new Date(); // one service time for both reports (D-12)
+    const result = await organizerSummary(prisma, o.user.id, now);
+    expect(result.events.map((e) => e.id).sort()).toEqual([past.id, future.id, soon.id].sort());
+    const sum = { ...ZERO };
+    for (const e of result.events) {
+      const { counts } = await getAttendanceReport(o.user.id, e.id, now);
+      const { registered, checkedIn, notYetCheckedIn, noShow, cancelled } = e;
+      expect({ registered, checkedIn, notYetCheckedIn, noShow, cancelled }).toEqual(counts);
+      for (const k of Object.keys(sum) as (keyof Counts)[]) sum[k] += counts[k];
+    }
+    expect(result.totals).toEqual(sum);
+    // The fixtures reach every D-37 bucket, so the comparison is not between zeros.
+    expect(sum).toEqual({ registered: 4, checkedIn: 1, notYetCheckedIn: 1, noShow: 2, cancelled: 3 });
   });
 
   it('TEST-132 AC-132 refuses a participant and never shows another organizer events or counts', async () => {
