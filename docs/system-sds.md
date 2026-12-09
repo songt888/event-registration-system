@@ -135,7 +135,7 @@ Detailed behavior is in `docs/sprints/sprint-3/f-10-checkin.md` and `f-11-attend
 | Screens | Event registrations gets a Check-in column with a Check in button (F-10); new Attendance page `/organizer/events/:id/attendance`, linked from My events and Event registrations (F-11) | F-10, F-11 |
 | New 409 codes | `REGISTRATION_NOT_ACTIVE`, `ALREADY_CHECKED_IN`, `OUTSIDE_CHECKIN_WINDOW` | F-10 |
 
-### 2.5 Sprint 3 summary and hardening (F-12 implemented in #248; F-13 contract in #206)
+### 2.5 Sprint 3 summary and hardening (F-12 implemented in #248; F-13 login limit implemented in #247, bench and NFR-09 checklist planned in #249)
 Detailed behavior is in `docs/sprints/sprint-3/f-12-dashboard.md` and `f-13-hardening.md`. Nothing here is implemented or verified.
 
 | Item | Planned design | Feature |
