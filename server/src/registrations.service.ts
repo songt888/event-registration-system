@@ -27,11 +27,15 @@ export function assertRegistrable(
 type LockedEvent = { status: string; startsAt: Date; registrationDeadline: Date | null; capacity: number };
 
 // BR-05, D-13: a foreign DRAFT or CANCELLED event looks like a missing event; a foreign PUBLISHED or CLOSED event is forbidden.
-export async function listEventRegistrations(organizerId: string, eventId: string) {
+async function ownedEvent(organizerId: string, eventId: string) {
   const event = await prisma.event.findUnique({ where: { id: eventId } });
   if (!event || ((event.status === 'DRAFT' || event.status === 'CANCELLED') && event.ownerId !== organizerId)) throw notFound();
   if (event.ownerId !== organizerId) throw forbidden();
+  return event;
+}
 
+export async function listEventRegistrations(organizerId: string, eventId: string) {
+  await ownedEvent(organizerId, eventId);
   const rows = await prisma.registration.findMany({ where: { eventId }, orderBy: { createdAt: 'asc' }, select: rosterSelect });
   return { registrations: rows.map(rosterItem) };
 }
@@ -179,4 +183,34 @@ export async function checkInRegistration(organizerId: string, id: string, now: 
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') throw alreadyCheckedIn();
     throw err;
   }
+}
+
+// F-11 (D-37): counts are computed on read; no-show only once the D-36 window has ended (now >= startsAt + 6 h, D-12).
+export async function getAttendanceReport(organizerId: string, eventId: string, now: Date) {
+  const event = await ownedEvent(organizerId, eventId);
+  const rows = await prisma.registration.findMany({
+    where: { eventId },
+    orderBy: { createdAt: 'asc' },
+    select: { id: true, status: true, cancelledAt: true, checkIn: { select: { checkedInAt: true } }, participant: { select: { name: true, email: true } } },
+  });
+  const windowEnded = now.getTime() >= event.startsAt.getTime() + CHECKIN_CLOSES_MS;
+  const attendees = rows
+    .filter((r) => r.status === 'ACTIVE')
+    .map((r) => ({
+      registrationId: r.id,
+      participant: r.participant,
+      attendance: r.checkIn ? 'CHECKED_IN' : windowEnded ? 'NO_SHOW' : 'NOT_YET_CHECKED_IN',
+      checkedInAt: r.checkIn?.checkedInAt ?? null,
+    }));
+  const cancelled = rows
+    .filter((r) => r.status === 'CANCELLED')
+    .map((r) => ({ registrationId: r.id, participant: r.participant, cancelledAt: r.cancelledAt, checkedInAt: r.checkIn?.checkedInAt ?? null }));
+  const count = (attendance: string) => attendees.filter((a) => a.attendance === attendance).length;
+  return {
+    event: { id: event.id, title: event.title, startsAt: event.startsAt, status: event.status },
+    windowEnded,
+    counts: { registered: attendees.length, checkedIn: count('CHECKED_IN'), notYetCheckedIn: count('NOT_YET_CHECKED_IN'), noShow: count('NO_SHOW'), cancelled: cancelled.length },
+    attendees,
+    cancelled,
+  };
 }
