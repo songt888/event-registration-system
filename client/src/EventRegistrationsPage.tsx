@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { api, ApiError } from './api';
 import type { EventPayload } from './MyEventsPage';
 
@@ -55,6 +55,7 @@ export function EventRegistrationsPage() {
       <h1>
         {event.title}: {rows.length} registrations
       </h1>
+      <Link to={`/organizer/events/${id}/attendance`}>Attendance</Link>
       {checkInError && <p role="alert">{checkInError.message}</p>}
       {rows.length === 0 ? (
         <p>No registrations yet.</p>

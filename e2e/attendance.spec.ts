@@ -38,7 +38,8 @@ test('TEST-126 AC-126 the owner opens Attendance from My events and a participan
   const title = 'E2E attendance ' + randomUUID();
   const id = await createEvent(page, title, 30 * MIN, true);
   const r1 = await registerAs(browser, 'participant1@example.com', id);
-  await registerAs(browser, 'participant2@example.com', id);
+  // Not participant2 (TEST-119 registers them at now + 30 min: BR-10 TIME_CONFLICT) nor participant3 (TEST-23 needs no registrations).
+  await registerAs(browser, 'participant4@example.com', id);
   expect((await page.request.post(`/api/registrations/${r1}/check-in`, { data: {} })).status()).toBe(201);
 
   await page.goto('/organizer/events');
@@ -53,7 +54,7 @@ test('TEST-126 AC-126 the owner opens Attendance from My events and a participan
   const checkedRow = attendees.getByRole('row').filter({ hasText: 'participant1@example.com' });
   await expect(checkedRow).toContainText('Checked in');
   await expect(checkedRow).not.toContainText('Not yet checked in');
-  await expect(attendees.getByRole('row').filter({ hasText: 'participant2@example.com' })).toContainText('Not yet checked in');
+  await expect(attendees.getByRole('row').filter({ hasText: 'participant4@example.com' })).toContainText('Not yet checked in');
 
   const participant = await (await browser.newContext()).newPage();
   await signIn(participant, 'participant1@example.com');
