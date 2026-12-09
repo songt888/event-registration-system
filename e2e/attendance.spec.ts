@@ -45,11 +45,14 @@ test('TEST-126 AC-126 the owner opens Attendance from My events and a participan
   await page.getByRole('row').filter({ hasText: title }).getByRole('link', { name: 'Attendance', exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/organizer/events/${id}/attendance$`));
   await expect(page.getByRole('heading', { name: title })).toBeVisible();
+  // Each count is its own element with exact text, so "Checked in 1" cannot match inside "Not yet checked in 1".
   for (const text of ['Registered 2', 'Checked in 1', 'Not yet checked in 1', 'No-show 0', 'Cancelled 0']) {
-    await expect(page.getByText(text, { exact: false }).first()).toBeVisible();
+    await expect(page.getByText(text, { exact: true })).toBeVisible();
   }
   const attendees = page.getByRole('table', { name: 'Attendees' });
-  await expect(attendees.getByRole('row').filter({ hasText: 'participant1@example.com' })).toContainText('Checked in');
+  const checkedRow = attendees.getByRole('row').filter({ hasText: 'participant1@example.com' });
+  await expect(checkedRow).toContainText('Checked in');
+  await expect(checkedRow).not.toContainText('Not yet checked in');
   await expect(attendees.getByRole('row').filter({ hasText: 'participant2@example.com' })).toContainText('Not yet checked in');
 
   const participant = await (await browser.newContext()).newPage();
