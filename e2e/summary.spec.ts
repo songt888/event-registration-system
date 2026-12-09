@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 
-// F-12 (S3-07, #248): TEST-136 from docs/sprints/sprint-3/f-12-dashboard.md section 11.
-// organizer1 has events from other specs, so this test asserts its own row exactly and only the presence of the totals;
-// the exact totals and the empty state ("No events yet.") are asserted by the API tests TEST-130 and TEST-133.
+// F-12 (S3-07, #248): TEST-136 and TEST-133's page part from docs/sprints/sprint-3/f-12-dashboard.md section 11.
+// organizer1 has events from other specs, so TEST-136 asserts its own row exactly and only the presence of the totals;
+// the exact totals are asserted by the API test TEST-130. Every seeded organizer has events, so TEST-133's page part
+// replaces the summary response with an empty one; the API side of the empty state is TEST-133 in summary.int.test.ts.
 const MIN = 60 * 1000;
 
 async function signIn(page: Page, email: string) {
@@ -56,4 +57,15 @@ test('TEST-136 AC-136 the organizer opens Summary from the navigation, also afte
   await expect(participant.getByText('You do not have access to this')).toBeVisible();
   await expect(participant.getByRole('table', { name: 'Events' })).toHaveCount(0);
   await participant.context().close();
+});
+
+test('TEST-133 AC-133 the Summary page of an organizer with no events shows "No events yet."', async ({ page }) => {
+  await page.route('**/api/organizer/summary', (route) =>
+    route.fulfill({ json: { totals: { registered: 0, checkedIn: 0, notYetCheckedIn: 0, noShow: 0, cancelled: 0 }, events: [] } }),
+  );
+  await signIn(page, 'organizer1@example.com');
+  await page.goto('/organizer/summary');
+  await expect(page.getByRole('heading', { name: 'Summary', exact: true })).toBeVisible();
+  await expect(page.getByText('No events yet.', { exact: true })).toBeVisible();
+  await expect(page.getByRole('table', { name: 'Events' })).toHaveCount(0);
 });
