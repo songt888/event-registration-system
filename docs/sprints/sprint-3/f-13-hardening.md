@@ -16,7 +16,7 @@ Sources: `docs/srs.md` (FR-01, NFR-05, NFR-07, NFR-09), `docs/features.md` (F-13
 
 ## 2. Behavior and workflow
 
-1. **Login rate limit (D-38).** The login route keeps, per email, a count and an anchor time. The first failed attempt for an email without a live record starts a window anchored at that attempt. Every failed attempt inside the window increments the count. When the count reaches 10 inside the window, the email is locked: every further login attempt for that email returns 429 `TOO_MANY_ATTEMPTS` — with a wrong or the correct password, valid or invalid shape — and no session row is created. A successful login (before the lock) clears the email's record. Once `now >= anchor + 15 min`, the record no longer applies: the next attempt is evaluated normally and a new failure starts a fresh window. `now` is the server time; tests inject it (D-12).
+1. **Login rate limit (D-38).** The login route keeps, per email, a count and an anchor time. The first failed attempt for an email without a live record starts a window anchored at that attempt. Every failed attempt inside the window increments the count. When the count reaches 10 inside the window, the email is locked: every further login attempt for that email returns 429 `TOO_MANY_ATTEMPTS` — with a wrong or the correct password, valid or invalid shape — and no session row is created. A successful login (before the lock) clears the email's record. Once `now >= anchor + 15 min`, the record no longer applies: the next attempt is evaluated normally and a new failure starts a fresh window. `now` is the server time; tests inject it (D-12). The counter is keyed by the lower-cased email, the same normalization as the F-01 user lookup.
 2. The counter lives in the login service process, keyed by email. Recorded limitation (alongside D-38's own): a process restart clears every lock, and the locks are per instance; this is acceptable for the course scope and is stated in the readiness notes.
 3. **NFR-05 measurement.** A committed script seeds or reuses 1,000 synthetic events on a disposable database, warms up with 20 requests, then measures 200 `GET /api/events` requests at concurrency 10 and reports p95. The run's output is recorded in the evidence; the pass rule is p95 < 500 ms.
 4. **NFR-09 checklist.** A manual checklist over the screens added since Sprint 1 — My events (edit/close/cancel controls), Event registrations (Check-in column), Attendance, Summary — records loading, empty and error behavior per screen with the checklist result.
@@ -25,7 +25,7 @@ Sources: `docs/srs.md` (FR-01, NFR-05, NFR-07, NFR-09), `docs/features.md` (F-13
 ## 3. Validation
 
 - The rate limit applies to `POST /api/auth/login` bodies regardless of shape: a locked email returns 429 even for a malformed body (after the lock check), because the limit is keyed by the submitted email when it is a string; a body without a usable email keeps the existing 400 `VALIDATION_ERROR`.
-- The lock check runs before password verification and before any session lookup or write.
+- The lock check runs before password verification and before any session lookup or write. The submitted email is lower-cased before the lock check, as in the F-01 user lookup.
 
 ## 4. Failure and boundary cases
 
@@ -58,9 +58,9 @@ The limit is anonymous by design (pre-login), keyed by the submitted email; it a
 |---|---|---|
 | Sign in | `/login` | A 429 shows the API `error.message` in the existing error area (role="alert"), with the password field kept as the Lab 6 fix (#155) requires; the form stays usable for another email. |
 
-Proposed `error.message` values (pending the shared SDS review in the PR):
+`error.message` values (confirmed by B on #253):
 
-| Code | Proposed message (pending review) |
+| Code | Message |
 |---|---|
 | `TOO_MANY_ATTEMPTS` | "Too many attempts. Try again in 15 minutes." |
 
@@ -126,3 +126,4 @@ Red: TEST-137, TEST-138's during-lock cases and TEST-139 are committed alone on 
 | 1.0 | 2026-11-28 | First F-13 contract (#206): D-38 login rate limit (per-email 15-minute window, 429 `TOO_MANY_ATTEMPTS`), NFR-05 measurement procedure, NFR-09 checklist for the new screens; AC-137 to AC-141, TEST-137 to TEST-141; the procedure cases disclosed | A (songt888) | Pending B (stickkersz) |
 | 1.1 | 2026-11-28 | B's review: the lock starts after 10 failures (the 10th failure itself is a 401; the 11th attempt is the first 429), per D-38's wording; TEST-139 is red like TEST-137 (its 429 assertion fails before the implementation); system SDS 2.4 and the FR-01 traceability row added | A (songt888) | B (stickkersz) on #234 |
 | 1.2 | 2026-12-08 | S3-06 (#247), before the red commit: a failed login below the limit returns 401 `INVALID_CREDENTIALS` as F-01 does (TEST-02), not `UNAUTHENTICATED`; sections 4 and 10 corrected to match section 7 ("unchanged 200/401/400 behavior") | A (songt888) | B (stickkersz) on the red PR |
+| 1.3 | 2026-12-10 | B's review of #253: the counter is keyed by the lower-cased email (sections 2.1 and 3), as the F-01 lookup; the 429 message confirmed and no longer pending (section 6) | A (songt888) | B (stickkersz) on #253 |
