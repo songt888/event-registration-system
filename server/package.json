@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
-    "migrate": "prisma migrate deploy"
+    "migrate": "prisma migrate deploy",
+    "bench": "tsx --env-file-if-exists=.env bench/list-events.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",

@@ -47,6 +47,7 @@ Details: `docs/labs/lab-05/deployment.md` (D-25).
 npm test                         # unit + API/DB integration on DATABASE_URL_TEST (never the dev database)
 npx playwright install chromium  # once, before the first E2E run
 npm run test:e2e                 # Playwright on DATABASE_URL_E2E, reset and seeded before each run; stop `npm run dev` first
+npm run bench                    # NFR-05: empties DATABASE_URL_TEST, seeds 1,000 events, prints p95 of GET /api/events; exits 1 if p95 >= 500 ms
 ```
 - Unit tests: `server/src/**/*.unit.test.ts`, run in parallel.
 - Integration tests: `server/src/**/*.int.test.ts`, one file at a time, every table emptied before each test (D-14).
