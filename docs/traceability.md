@@ -28,7 +28,7 @@ This matrix maps the whole-product [SRS](srs.md) to [features](features.md), com
 | FR-11 Registration deadline | F-09 | S2 | AC-81..AC-89 | TEST-81..TEST-89 | Agreed contract in #200. Planned coverage only. No Sprint 2 test has run. |
 | FR-12 Check-in | F-10 | S3; starts S2 | AC-110..AC-119 | TEST-110..TEST-119 | Contract 1.1 merged (#224). Red #240 (`a4a14cb`: 8 failed / 143 passed, every failure the missing route) and green #242 (`b758793`, merged `2d24701`: `npm test` 153 passed (153), E2E 28 passed with TEST-119 green) - verified independently by A on a disposable PostgreSQL 16. |
 | FR-13 Attendance/report | F-11 | S3 | AC-120..AC-127 | TEST-120..TEST-127 | Contract draft in #206 (`docs/sprints/sprint-3/f-11-attendance.md`), pending A's review; implementation after Deliverable 2. Planned coverage only; no test has run. |
-| FR-14 Organizer summary | F-12 | S3 | AC-130..AC-136 | TEST-130..TEST-136 | Contract draft in #206 (`docs/sprints/sprint-3/f-12-dashboard.md`), pending B's review. D-37 counting across own events with the per-event D-36 window; planned coverage only; no test has run. |
+| FR-14 Organizer summary | F-12 | S3 | AC-130..AC-136 | TEST-130..TEST-133, TEST-135 (`server/src/summary.int.test.ts`); TEST-136 (`e2e/summary.spec.ts`); TEST-134 added after F-11 is merged | Implemented in #248: red on `8d0687c` (PR #255), green result recorded on the green PR. TEST-134 (cross-check with the F-11 report) not yet written; it needs the F-11 route. |
 | FR-15 Own-event list and DRAFT access | F-02, F-06 | S1 | AC-31, AC-32, AC-33, AC-34 | TEST-31, TEST-32, TEST-33, TEST-34 | Verified: listed AC pass at `c1ee1ce` ([results](evidence/ac-test-results.md)). |
 
 ## 3. Business rules

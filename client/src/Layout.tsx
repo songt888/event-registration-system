@@ -86,7 +86,8 @@ export function Layout() {
           <span className="orb" aria-hidden="true" />
           <NavLink to="/events" end>Events</NavLink>{' '}
           {user.role === 'PARTICIPANT' && <NavLink to="/my/registrations">My registrations</NavLink>}
-          {user.role === 'ORGANIZER' && <NavLink to="/organizer/events" end>My events</NavLink>}
+          {user.role === 'ORGANIZER' && <NavLink to="/organizer/events" end>My events</NavLink>}{' '}
+          {user.role === 'ORGANIZER' && <NavLink to="/organizer/summary">Summary</NavLink>}
           {win === 'min' && (
             <button type="button" className="task-min" data-sound="open" aria-label={`Restore window: ${title}`} onClick={() => windowAction('normal', 'open')}>
               {title}

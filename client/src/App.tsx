@@ -3,6 +3,7 @@ import { AuthProvider } from './auth';
 import { CreateEventPage } from './CreateEventPage';
 import { Desktop3D } from './Desktop3D';
 import { Sparkles } from './Sparkles';
+import { SummaryPage } from './SummaryPage';
 import { EventRegistrationsPage } from './EventRegistrationsPage';
 import { EventDetailPage, EventsPage } from './EventsPage';
 import { MyEventsPage } from './MyEventsPage';
@@ -26,6 +27,7 @@ export function App() {
             <Route path="/organizer/events/new" element={<CreateEventPage />} />
             <Route path="/organizer/events/:id/edit" element={<CreateEventPage />} />
             <Route path="/organizer/events/:id/registrations" element={<EventRegistrationsPage />} />
+            <Route path="/organizer/summary" element={<SummaryPage />} />
             <Route path="*" element={<main><h1>Not found</h1></main>} />
           </Route>
           <Route path="/" element={<Navigate to="/events" replace />} />

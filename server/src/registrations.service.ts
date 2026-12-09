@@ -149,7 +149,7 @@ export function cancelRegistration(participantId: string, id: string, now: Date)
 }
 
 const CHECKIN_OPENS_MS = 60 * 60 * 1000;
-const CHECKIN_CLOSES_MS = 6 * 60 * 60 * 1000;
+export const CHECKIN_CLOSES_MS = 6 * 60 * 60 * 1000;
 
 // F-10 (D-36): the event owner checks in an ACTIVE registration once, while startsAt - 60 min <= now < startsAt + 6 h.
 // Order: 404 unknown registration, event row lock (D-10), 403 another organizer's event, REGISTRATION_NOT_ACTIVE,
