@@ -84,3 +84,38 @@ test('TEST-143 AC-143 at 1280 px the organizer tables fit their window, My event
   // Column 3 is Registered at.
   expect(await splitWords(page, [3]), 'Event registrations splits a word').toEqual([]);
 });
+
+// AC-149 (#270): a date in a list table stays on one line and inside its cell (at 1280 px too, where My events has
+// fixed column widths); below 1280 px the table scrolls inside its window instead of wrapping the date.
+// Lines of text in each date cell: the distinct line tops of its text.
+const dateLines = (page: Page, column: number) =>
+  page.evaluate((col) =>
+    [...document.querySelectorAll('main tbody tr')]
+      .map((tr) => tr.children[col])
+      .filter((td) => td && td.textContent!.trim() !== '')
+      .map((td) => {
+        const range = document.createRange();
+        range.selectNodeContents(td);
+        const rects = [...range.getClientRects()];
+        const cell = td.getBoundingClientRect();
+        const inside = rects.every((r) => r.left >= cell.left - 0.5 && r.right <= cell.right + 0.5);
+        return { text: td.textContent, lines: new Set(rects.map((r) => Math.round(r.top))).size, inside };
+      }), column);
+
+const sideScroll = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+test('TEST-149 AC-149 at 700, 1024 and 1280 px a date in a list table stays on one line inside its cell and the page does not scroll sideways', async ({ page }) => {
+  await signIn(page, 'organizer1@example.com');
+  for (const width of [700, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    // My events: column 1 is Starts. Summary: column 2 is Starts.
+    for (const [path, column] of [['/organizer/events', 1], ['/organizer/summary', 2]] as const) {
+      await page.goto(path);
+      await expect(page.locator('main tbody tr').first()).toBeVisible();
+      const bad = (await dateLines(page, column)).filter((c) => c.lines > 1 || !c.inside);
+      expect(bad, `${path} at ${width} px: a date wraps or leaves its cell`).toEqual([]);
+      expect(await sideScroll(page), `${path} at ${width} px scrolls sideways`).toBeLessThanOrEqual(0);
+    }
+  }
+});
