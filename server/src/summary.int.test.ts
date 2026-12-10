@@ -180,15 +180,16 @@ describe('F-12 organizer summary API', () => {
     expect(res.text).not.toMatch(/passwordHash|email|o2@example/);
   });
 
-  it('TEST-133 AC-133 an organizer with no events gets zero totals and an empty list; a query string is refused', async () => {
+  it('TEST-133 AC-133 an organizer with no events gets zero totals and an empty list; a query string or body is refused', async () => {
     const o = await signIn('ORGANIZER', 'fresh@example.com');
 
     const res = await summary(o.cookie);
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ totals: ZERO, events: [] });
 
-    // Contract section 3: an unexpected query string gets 400 after the guards.
+    // Contract section 3: an unexpected query string or body gets 400 after the guards.
     expectError(await summary(o.cookie, `/api/organizer/summary?ownerId=${o.user.id}`), 400, 'VALIDATION_ERROR');
+    expectError(await summary(o.cookie).send({ ownerId: o.user.id }), 400, 'VALIDATION_ERROR');
   });
 
   it('TEST-135 AC-135 returns 401 without a valid session', async () => {
