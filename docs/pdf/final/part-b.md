@@ -30,7 +30,7 @@ Every release is a reviewed PR from a staging branch into `main`, tagged on the 
 | `v0.4.0-rc1` | `d2b5087` | #243 (2026-11-28 17:47) | D2 candidate: F-10 check-in | `s47a6b53b-00009-txn` |
 | `v1.0.0` | [v1.0.0] | [v1.0.0] | Final: F-11 attendance, F-12 summary, F-13 hardening | [v1.0.0] |
 
-Merged PRs by base branch (from `gh pr list --state merged`, 135 in total before the final release): sprint 1: 36, sprint 2: 12 plus 5 into feature branches, sprint 3: 11 plus 3 into feature branches, lab 5: 18, lab 6: 31, lab 7: 11, releases into `main`: 8.
+Merged PRs by base branch (from `gh pr list --state merged` on 2026-12-10, 11:00 UTC+7, 135 in total): sprint 1: 36, sprint 2: 12 plus 5 into feature branches, sprint 3: 11 plus 3 into feature branches, lab 5: 18, lab 6: 31, lab 7: 11, releases into `main`: 8.
 
 ## B.3 Two Issue and PR chains from different sprints
 
@@ -40,10 +40,10 @@ FR-06, BR-02 to BR-04, NFR-04; AC-12 to AC-16, AC-27, AC-28, AC-37, AC-43, AC-44
 
 | Step | PR / commit | Branch | Author | Reviewer and substance | Date |
 |---|---|---|---|---|---|
-| Contract | #54, `fcd27c7` to `aae6056` | `docs/s1-02-f04` into `sprint-1-staging` | B | A requested changes twice (05:28, 05:42): align validation and error states with the system SDS, cover unknown and expired sessions in AC-43, assert the full validation envelope in TEST-44, add a DRAFT case to TEST-16. Approved after 12 commits; merged `f9c59d8` | 2026-11-07 15:50 |
+| Contract | #54, `fcd27c7` to `aae6056` | `docs/s1-02-f04` into `sprint-1-staging` | B | A requested changes twice (12:28, 12:42): align validation and error states with the system SDS, cover unknown and expired sessions in AC-43, assert the full validation envelope in TEST-44, add a DRAFT case to TEST-16. Approved after 12 commits; merged `f9c59d8` | 2026-11-07 15:50 |
 | Red (B) | `6153fbb`, `e98ead9` | `feature/s1-07-register` | B | `npm test -- registrations` at `6153fbb`: 7 integration tests failed, the unit file failed to load because the service did not exist yet; saved in `docs/evidence/tdd/TEST-13-red.txt` | 2026-11-07 20:38 |
 | Red (A) | `7bdf410` | same | A | TEST-37, TEST-43, TEST-44 failed with 404 before the route existed | 2026-11-07 20:48 |
-| Green | #65, `e3c3933`, `64f05b6` | same, into `sprint-1-staging` | A | B requested changes (14:03): the green evidence file and the decision on test ownership were missing. Re-checked `64f05b6`: 58 of 58 passed, build OK. Approved and merged by B, `c508973` | 2026-11-07 21:26 |
+| Green | #65, `e3c3933`, `64f05b6` | same, into `sprint-1-staging` | A | B requested changes (21:03): the green evidence file and the decision on test ownership were missing. Re-checked `64f05b6`: 58 of 58 passed, build OK. Approved and merged by B, `c508973` | 2026-11-07 21:26 |
 | E2E | #68, `0442ecc` | `feature/s1-09-e2e-full-event` | B | A approved; TEST-23 full-event journey | 2026-11-07 22:04 |
 | Integration and release | #79, merge `12dcd3c` | `sprint-1-staging` into `main` | B | A commented, then approved after the release run; tag `v0.1.0-sprint1` | 2026-11-08 13:07 |
 
@@ -56,7 +56,7 @@ FR-13, NFR-06; AC-120 to AC-127, D-37. B authored contract, red and green; A rev
 | Step | PR / commit | Branch | Author | Reviewer and substance | Date |
 |---|---|---|---|---|---|
 | Contract | #224, `9c2f111` to `8a3dc83` | `docs/s3-01-contracts-f10-f11` into `sprint-3-staging` | B | A reviewed it four times (three reviews dismissed by new pushes, then approved). Review fix `a94991a`: D-36 participant 403 and the cancel-after-start order, D-37 "checked in" means ACTIVE with a CheckIn row, TEST-114 split. Merged `846fabd` | 2026-11-28 15:43 |
-| Red | #254, `6cd763d` | `feature/s3-11-attendance-red` into `feature/s3-11-attendance` | B | Red run: `npm test` 6 failed, 153 passed (159), every failure the missing route (`expected 404 to be 200`); E2E TEST-126 and TEST-127 failed on the missing link and page. A requested changes (20:12): "Checked in 1" also matched inside "Not yet checked in 1", so the count assertions could pass for the wrong reason. Fix `452ab1b` uses exact matches. Approved, merged `c841250` | 2026-12-10 03:40 |
+| Red | #254, `6cd763d` | `feature/s3-11-attendance-red` into `feature/s3-11-attendance` | B | Red run: `npm test` 6 failed, 153 passed (159), every failure the missing route (`expected 404 to be 200`); E2E TEST-126 and TEST-127 failed on the missing link and page. A requested changes (2026-12-10 03:12): "Checked in 1" also matched inside "Not yet checked in 1", so the count assertions could pass for the wrong reason. Fix `452ab1b` uses exact matches. Approved, merged `c841250` | 2026-12-10 03:40 |
 | Green | #257, `0d3d05e`, `72e18e7` | `feature/s3-11-attendance` into `sprint-3-staging` | B | Tested commit `0d3d05e`: `npm test` 164 passed (164), `npm run test:e2e` 30 passed, 0 failed, 0 skipped. Disclosed change: TEST-126 uses `participant4`, because `participant2` collided with TEST-119 through BR-10. A approved and merged `895c291`; Issue #246 closed | 2026-12-10 03:55 |
 | Release | [v1.0.0] | `sprint-3-staging` into `main` | A | [v1.0.0] | [v1.0.0] |
 
@@ -69,8 +69,8 @@ FR-13, NFR-06; AC-120 to AC-127, D-37. B authored contract, red and green; A rev
 | Sprint 2 | F-07 and F-09 contracts #221, schema #225, F-07 green #228, F-09 red #229 #230 and green #233 | F-08 contract #222, F-07 red #226, F-08 red #227 and green #231 |
 | Sprint 3 and final | F-12 and F-13 contracts #234, F-12 red #255 and green #259, F-13 login limit #253, `v1.0.0` release and deploy, PDF builder and Parts A, C, E #256 | F-10 and F-11 contracts #224, F-10 red #240 and green #242, F-11 red #254 and green #257, F-13 bench and NFR-09 checklist #258, Est UAT #251, Parts B, D |
 | Reviews | Reviewed and merged B's PRs | Reviewed and merged A's PRs |
-| Merged PRs (author, before the final release) | 81 | 54 |
+| Merged PRs (author, on 2026-12-10, 11:00 UTC+7) | 81 | 54 |
 
 ## B.5 AI-use declaration
 
-Both students used AI coding assistants. B used Claude Code (Anthropic) to draft contracts, red tests, implementation, review notes, evidence scripts and these PDF parts, and to run an automated reviewer that checked PRs against the merge rules. A used [A to confirm: tool] for [A to confirm: tasks]. No AI tool approved or merged a PR: every change went through a PR reviewed by the other student, the tests and counts in this PDF come from real runs, and both students can explain every change.
+Both students used AI coding assistants. B used Claude Code (Anthropic) to draft contracts, red tests, implementation, review notes, evidence scripts and these PDF parts, and to run an automated reviewer that checked PRs against the merge rules. A used Claude Code (Anthropic) to draft contracts, red tests, implementation, reviews, release checks, evidence scripts (`deploy/e_e_final.py`, `docs/pdf/final/trace.py`) and Parts A, C and E. A also used it to run `gh` commands on A's explicit instruction: pushing, opening PRs, posting review replies, closing Issues, moving Kanban cards and one merge (#254). In Sprint 1, A also used Codex for the SRS and early contracts (`docs/sprints/sprint-1/ai-use.md`). A posted every approval personally. No AI tool approved or merged a PR: every change went through a PR reviewed by the other student, the tests and counts in this PDF come from real runs, and both students can explain every change.

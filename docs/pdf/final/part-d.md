@@ -16,7 +16,7 @@ All commands ran on the `v1.0.0` merge commit [v1.0.0] in a clean clone, Docker 
 | `npm run bench` | NFR-05 response-time bench on a disposable local database (TEST-140) | [v1.0.0] |
 | CI `test-and-docker`, `e2e` | the required checks on the release PR | [v1.0.0] (run ids) |
 
-No required test is skipped, disabled or weakened. The suite counts grew with every feature; the last recorded heads were `npm test` 164 passed and E2E 30 passed on `0d3d05e` (F-11, #257), before F-12 and F-13.
+No required test is skipped, disabled or weakened.
 
 Two test excerpts (both run in the suites above):
 
@@ -62,7 +62,6 @@ Open critical or major defects at submission: [v1.0.0: none / list]. Blockers: [
 | G3 | limitation (TEST-141) | An empty "Cancelled registrations" table shows only its headers | cosmetic | show "No cancelled registrations." |
 | G4 | limitation (TEST-141) | The Event registrations heading reads "1 registrations" | cosmetic | singular for a count of 1 |
 | TD-2 | technical debt | The login limit (F-13, D-38) keeps its counter in the server process, keyed by email (F-13 contract section 2, item 2, recorded limitation) | a restart clears every lock, and with more than one Cloud Run instance each instance counts separately | move the counter to the database before scaling out |
-| TD-3 | technical debt | [check: other compromises from the F-12/F-13 reviews] | | |
 
 TD-1 (E2E outside the required check) was resolved by the CI job `e2e` (D-39, PR #220) and is kept in the Part A history.
 
