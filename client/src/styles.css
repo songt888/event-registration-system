@@ -694,3 +694,10 @@ header nav .task-min span { font-size: inherit; } /* not the 0.85rem of the sign
 main td.date { white-space: nowrap; }
 .events-table table { table-layout: auto; }
 .events-table td:first-child { overflow-wrap: anywhere; }
+
+/* D-41 follow-up (#276, AC-150): My events actions read the same in every row: the links on one line, the buttons on the
+   line below. The links never wrap, so the cell takes its width from them (the table still fits at 1280 px); the
+   buttons fit that width, and "Confirm cancel" wraps to its own line instead of widening the table. */
+.events-table td.actions .act-links { display: flex; flex-wrap: nowrap; gap: 0.2rem 0.65rem; }
+.events-table td.actions .act-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; margin-top: 0.45rem; }
+.events-table td.actions .act-buttons button { margin: 0; }
