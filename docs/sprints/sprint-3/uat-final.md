@@ -60,7 +60,10 @@ Not covered by manual UAT (automated tests in the repo): concurrent requests for
 | 4 | Open the event again from **Events**. | `1 of 1 places left`. Sign out. |
 | 5 | Sign in as Participant 4. Open the event, **Register**. Sign out. | `You are registered for this event.`; `Full`. |
 | 6 | Sign in as Participant 3. Open the event, **Register**. | `This event has no places left.` |
-| 7 | **My registrations**. | The event is listed once, Status `CANCELLED` (the old row is kept as history). |
+| 7 | **My registrations**. Sign out. | The event is listed once, Status `CANCELLED` (the old row is kept as history). |
+| 8 | Sign in as Participant 4. **My registrations** → **Cancel** on the event's row. Sign out. | Status `CANCELLED`; the place is free again. |
+| 9 | Sign in as Participant 3. Open the event, **Register**. | `You are registered for this event.`; the places text becomes `Full` (AC-77). |
+| 10 | **My registrations**. | The event is listed twice: a new row with Status `ACTIVE` and a **Cancel** button, and the original row with Status `CANCELLED` (AC-77). |
 
 ---
 
@@ -174,26 +177,26 @@ Each was fixed in `v0.1.3-lab6` and retested PASS by Est on 2026-11-27. This re-
 | ID | Defect | Steps | Expected |
 |---|---|---|---|
 | RT-1 | #142 (major): after logout in another tab, the first tab kept showing the account | Sign in as Participant 3 in tab A. Open the same URL in tab B and click **Logout** there. Back in tab A, click **My registrations**. | Tab A goes to **Sign in**; no account name or data is shown. |
-| RT-2 | #141 (minor): very long title, location or description broke the layout | As Organizer One, **Create event** with a 120-character title without spaces (start it with `UAT-<XX>-RT2-`), a 120-character location without spaces and a long description; Starts at in 6 days, 10:00; **Save draft**. Look at **My events**, then open the event page. | At a desktop width (1280 px or wider), the draft's row shows its **Publish** button inside the row without any scrolling, and the page itself never scrolls sideways (G2 fixed in `v1.0.1`). The event page shows the whole title without sideways scrolling. |
-| RT-3 | #153 (minor): 403 or "Not found" depending on timing | As Organizer Two, paste Organizer One's **Registrations** address five times, reloading each time. | Always `You do not have access to this`. |
+| RT-2 | #141 (minor): very long title, location or description broke the layout | At 1280 px, as Organizer One, **Create event** with a 120-character title without spaces (start it with `UAT-<XX>-RT2-`), a 120-character location without spaces, a 2,000-character description without spaces, Capacity `5`, Starts at in 6 days, 10:00; **Save draft**. Look at **My events**, then open the event page and reload it. | At a desktop width (1280 px or wider), the draft's row shows its **Publish** button inside the row without any scrolling, and the page itself never scrolls sideways (G2 fixed in `v1.0.1`). The event page shows the whole title and description without sideways scrolling, also after the reload. |
+| RT-3 | #153 (minor): 403 or "Not found" depending on timing | Sign in as Participant 3. Open `…/organizer/events/00000000-0000-0000-0000-000000000000/registrations` and reload it 5 times. Then do the same with the RT-2 draft's ID in place of the zeros (run RT-2 first; as Organizer One, note the ID from the draft's address `…/events/<id>`). | Every time: `You do not have access to this`, never `Not found`, for both IDs. |
 
 ## Record
 
-| Case | Tester | Time (UTC+7) | Revision | Result (PASS/FAIL) | Finding Issue |
-|---|---|---|---|---|---|
-| UAT-01 | | | [v1.0.1] | | |
-| UAT-02 | | | [v1.0.1] | | |
-| UAT-03 | | | [v1.0.1] | | |
-| UAT-04 | | | [v1.0.1] | | |
-| UAT-05 | | | [v1.0.1] | | |
-| UAT-06 | | | [v1.0.1] | | |
-| UAT-07 | | | [v1.0.1] | | |
-| UAT-08 | | | [v1.0.1] | | |
-| UAT-09 | | | [v1.0.1] | | |
-| UAT-10 | | | [v1.0.1] | | |
-| UAT-11 | | | [v1.0.1] | | |
-| UAT-12 | | | [v1.0.1] | | |
-| UAT-13 | | | [v1.0.1] | | |
-| RT-1 | | | [v1.0.1] | | |
-| RT-2 | | | [v1.0.1] | | |
-| RT-3 | | | [v1.0.1] | | |
+| Case | Tester | Time (UTC+7) | Revision | Actual result | Evidence link | Result (PASS/FAIL) | Finding Issue |
+|---|---|---|---|---|---|---|---|
+| UAT-01 | | | [v1.0.1] | | | | |
+| UAT-02 | | | [v1.0.1] | | | | |
+| UAT-03 | | | [v1.0.1] | | | | |
+| UAT-04 | | | [v1.0.1] | | | | |
+| UAT-05 | | | [v1.0.1] | | | | |
+| UAT-06 | | | [v1.0.1] | | | | |
+| UAT-07 | | | [v1.0.1] | | | | |
+| UAT-08 | | | [v1.0.1] | | | | |
+| UAT-09 | | | [v1.0.1] | | | | |
+| UAT-10 | | | [v1.0.1] | | | | |
+| UAT-11 | | | [v1.0.1] | | | | |
+| UAT-12 | | | [v1.0.1] | | | | |
+| UAT-13 | | | [v1.0.1] | | | | |
+| RT-1 | | | [v1.0.1] | | | | |
+| RT-2 | | | [v1.0.1] | | | | |
+| RT-3 | | | [v1.0.1] | | | | |
