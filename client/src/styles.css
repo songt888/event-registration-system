@@ -462,6 +462,8 @@ main.logon { max-width: 30rem; margin-top: 14vh; }
 @media (max-width: 1023px) {
   .clock { display: none; }
   header button { padding: 0.2rem 0.75rem; }
+  /* F-12 adds a Summary link for organizers; tighter links keep the taskbar one row at 768 px (AC-72). */
+  header nav a { padding: 0.2rem 0.55rem; font-size: 0.85rem; }
 }
 
 /* ---------- small screens ---------- */

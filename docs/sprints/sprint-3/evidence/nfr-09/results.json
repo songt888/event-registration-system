@@ -1,0 +1,140 @@
+[
+  {
+    "screen": "my-events",
+    "state": "loaded",
+    "expected": "screen and new controls visible",
+    "result": "pass"
+  },
+  {
+    "screen": "my-events",
+    "state": "keyboard 1",
+    "expected": "Attendance reached by Tab, focus outline visible",
+    "result": "pass"
+  },
+  {
+    "screen": "my-events",
+    "state": "keyboard 2",
+    "expected": "Edit reached by Tab, focus outline visible",
+    "result": "pass"
+  },
+  {
+    "screen": "my-events",
+    "state": "keyboard 3",
+    "expected": "Close reached by Tab, focus outline visible",
+    "result": "pass"
+  },
+  {
+    "screen": "my-events",
+    "state": "keyboard 4",
+    "expected": "Cancel event reached by Tab, focus outline visible",
+    "result": "pass"
+  },
+  {
+    "screen": "my-events",
+    "state": "loading",
+    "expected": "Loading...",
+    "result": "pass"
+  },
+  {
+    "screen": "my-events",
+    "state": "empty",
+    "expected": "No events yet",
+    "result": "pass"
+  },
+  {
+    "screen": "my-events",
+    "state": "error",
+    "expected": "alert \"Something went wrong. Please try again.\"",
+    "result": "pass"
+  },
+  {
+    "screen": "event-registrations",
+    "state": "loaded",
+    "expected": "screen and new controls visible",
+    "result": "pass"
+  },
+  {
+    "screen": "event-registrations",
+    "state": "keyboard 1",
+    "expected": "Attendance reached by Tab, focus outline visible",
+    "result": "pass"
+  },
+  {
+    "screen": "event-registrations",
+    "state": "keyboard 2",
+    "expected": "Check in reached by Tab, focus outline visible",
+    "result": "pass"
+  },
+  {
+    "screen": "event-registrations",
+    "state": "loading",
+    "expected": "Loading...",
+    "result": "pass"
+  },
+  {
+    "screen": "event-registrations",
+    "state": "empty",
+    "expected": "No registrations yet.",
+    "result": "pass"
+  },
+  {
+    "screen": "event-registrations",
+    "state": "error",
+    "expected": "alert \"Something went wrong. Please try again.\"",
+    "result": "pass"
+  },
+  {
+    "screen": "attendance",
+    "state": "loaded",
+    "expected": "screen and new controls visible",
+    "result": "pass"
+  },
+  {
+    "screen": "attendance",
+    "state": "loading",
+    "expected": "Loading...",
+    "result": "pass"
+  },
+  {
+    "screen": "attendance",
+    "state": "empty",
+    "expected": "No registrations yet.",
+    "result": "pass"
+  },
+  {
+    "screen": "attendance",
+    "state": "error",
+    "expected": "alert \"Something went wrong. Please try again.\"",
+    "result": "pass"
+  },
+  {
+    "screen": "summary",
+    "state": "loaded",
+    "expected": "screen and new controls visible",
+    "result": "pass"
+  },
+  {
+    "screen": "summary",
+    "state": "keyboard 1",
+    "expected": "Summary reached by Tab, focus outline visible",
+    "result": "pass"
+  },
+  {
+    "screen": "summary",
+    "state": "loading",
+    "expected": "Loading...",
+    "result": "pass"
+  },
+  {
+    "screen": "summary",
+    "state": "empty",
+    "expected": "No events yet.",
+    "result": "pass"
+  },
+  {
+    "screen": "summary",
+    "state": "error",
+    "expected": "alert \"Something went wrong. Please try again.\"",
+    "result": "pass"
+  }
+]

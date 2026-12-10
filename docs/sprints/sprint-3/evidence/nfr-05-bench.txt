@@ -1,0 +1,14 @@
+TEST-140 / AC-140 / NFR-05 (#249)
+Commit: b13d4ba (feature/s3-13-measure with sprint-3-staging 895c291 merged, F-11 included)
+Database: local test database (DATABASE_URL_TEST), emptied and seeded by the script
+Command: npm run bench
+
+> bench
+> npm run bench -w server
+
+> bench
+> tsx --env-file-if-exists=.env bench/list-events.ts
+
+GET /api/events, 1000 events, 20 warm-up, 200 measured, concurrency 10
+total 907.2 ms, mean 44.7 ms, p50 45.9 ms, p95 50.0 ms, max 54.8 ms
+PASS: p95 < 500 ms (NFR-05)
