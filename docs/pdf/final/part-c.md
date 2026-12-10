@@ -69,4 +69,4 @@ One row per FR, BR and important NFR; the per-AC/TEST rows are in the traceabili
 | NFR-04 Capacity under concurrency | never over capacity for parallel requests | TEST-15, TEST-37 | PASS, `v1.0.0 (160d9a3)` |
 | NFR-05 List performance | p95 < 500 ms with 1,000 events | `npm run bench` (TEST-140, S3-08 #249) | PASS: p50 36.3 ms, p95 44.9 ms, max 54.7 ms on `v1.0.0 (160d9a3)` |
 | NFR-06 Durability | data survives restart and redeploy | TEST-125 and the J5 redeploy check | PASS: TEST-125 on `v1.0.0 (160d9a3)`; on production the check-in was read back unchanged after a redeploy and a restart (D.5) |
-| NFR-09 UI states | loading, empty and error on every screen | TEST-141 checklist (S3-08 #249) | PASS: 23 of 23 on `c406c36`; the client is unchanged from there to `v1.0.0`; gaps G1 to G4 in D.4 |
+| NFR-09 UI states | loading, empty and error on every screen | TEST-141 checklist (S3-08 #249) | PASS: 23 of 23 on `b28b8ed`; the client is unchanged from there to `v1.0.0`; gaps G1 to G4 in D.4 |

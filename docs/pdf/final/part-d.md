@@ -64,7 +64,7 @@ Open critical or major defects at submission: [v1.0.0: none / list]. Blockers: [
 | G4 | limitation (TEST-141) | The Event registrations heading reads "1 registrations" | cosmetic | singular for a count of 1 |
 | TD-2 | technical debt | The login limit (F-13, D-38) keeps its counter in the server process, keyed by email (F-13 contract section 2, item 2, recorded limitation) | a restart clears every lock, and with more than one Cloud Run instance each instance counts separately | move the counter to the database before scaling out |
 
-TD-1 (E2E outside the required check) was resolved by the CI job `e2e` (D-39, PR #220) and is kept in the Part A history.
+TD-1 (Lab 7: E2E outside the required check) was resolved by the CI job `e2e` (D-39, PR #220), shipped in `v0.3.0-sprint2`; it is listed here only so the Lab 7 register stays complete.
 
 ## D.5 Deployment and post-deployment checks
 
