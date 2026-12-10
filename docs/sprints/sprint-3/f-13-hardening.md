@@ -99,7 +99,7 @@ No other endpoint changes.
 - **AC-144** (D-41, G3) On Attendance, an event with attendees but no cancelled registration shows "No cancelled registrations." in place of an empty Cancelled registrations table.
 - **AC-145** (D-41, G4) The Event registrations heading reads "<title>: 1 registration" for one registration and "<title>: N registrations" otherwise.
 - **AC-146** (D-41, L6-O1) From 641 to 767 px wide the taskbar is one row for both roles: Logout is on the same row as Events.
-- **AC-147** (D-41, L6-O2) At 320 px the minimized window's taskbar button shows its whole visible label (not cut with an ellipsis); its accessible name stays "Restore window: <title>".
+- **AC-147** (D-41, L6-O2) At 320 px, for both roles, the minimized window's taskbar button shows its whole visible label (not cut with an ellipsis) inside the screen, its accessible name stays "Restore window: <title>", and Logout stays on the row of the Sound button (no third taskbar row).
 
 ## 11. Software test specification (STS)
 
@@ -116,7 +116,7 @@ API tests use Vitest and Supertest with `DATABASE_URL_TEST`; time is injected th
 | TEST-144 | AC-144 | E2E (Playwright) | organizer2 creates and publishes an event 13 days ahead; participant3 registers | Attendance shows "No cancelled registrations." and no Cancelled registrations table |
 | TEST-145 | AC-145 | E2E (Playwright) | the TEST-144 event with one registration | Event registrations heading is "<title>: 1 registration" |
 | TEST-146 | AC-146 | E2E (Playwright) | organizer1 and participant1 at 660, 700 and 735 px | Logout's row equals Events' row |
-| TEST-147 | AC-147 | E2E (Playwright) | participant4 at 320 px minimizes My registrations | the Restore button's label is not cut (its text fits its box); the TEST-67 checks still pass |
+| TEST-147 | AC-147 | E2E (Playwright) | at 320 px participant4 minimizes My registrations and organizer1 minimizes Summary | the Restore button's label is not cut and ends inside the screen; Logout's row equals Sound's row; the TEST-67 checks still pass |
 
 Red: TEST-137, TEST-138's during-lock cases and TEST-139 are committed alone on the F-13 red branch and run before the implementation: the login route currently has no limit, so the 429 assertions fail against 401/200, never on a compile, import or fixture error. TEST-140 and TEST-141 are procedures added with the implementation, disclosed here.
 

@@ -668,3 +668,28 @@ main th.one-line { white-space: nowrap; } /* "No-show" would otherwise break aft
 .events-table col.c-actions { width: 27%; }
 .events-table td.actions { white-space: normal; }
 .events-table td.actions button { margin: 0.2rem 0.5rem 0.2rem 0; }
+
+/* D-41 (AC-146, L6-O1): from 641 to 767 px the taskbar stays one row: tighter links and buttons, and the signed-in
+   name gives up space first (it ends with an ellipsis; the full name is still read by screen readers). */
+@media (min-width: 641px) and (max-width: 767px) {
+  header { flex-wrap: nowrap; gap: 0.4rem; }
+  header nav { flex-wrap: nowrap; min-width: 0; gap: 0.3rem; }
+  header nav a { padding: 0.2rem 0.45rem; white-space: nowrap; }
+  header > span:first-of-type { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  header button { flex: none; padding: 0.2rem 0.6rem; }
+}
+
+/* D-41 (AC-147, L6-O2): the minimized window's taskbar button shows its title, and below 641 px the short word
+   "Restore", never cut; its accessible name stays "Restore window: <title>". The taskbar keeps at most two rows. */
+header nav .task-short { display: none; }
+header nav .task-min span { font-size: inherit; } /* not the 0.85rem of the signed-in name span */
+@media (max-width: 640px) {
+  header nav .task-title { display: none; }
+  header nav .task-short { display: inline; }
+  header nav a { padding: 0.2rem 0.45rem; }
+  /* the button keeps its whole label; with three organizer links it moves to its own line instead of being cut */
+  header nav { flex-wrap: wrap; }
+  header nav .task-min { flex: none; padding: 0.25rem 0.45rem; font-size: 0.8rem; }
+  /* second row: the signed-in name takes the space left and ends with an ellipsis, so Logout never needs a third row */
+  header > span:first-of-type { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}

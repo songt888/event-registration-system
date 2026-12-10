@@ -94,7 +94,9 @@ export function Layout() {
           {user.role === 'ORGANIZER' && <NavLink to="/organizer/summary">Summary</NavLink>}
           {win === 'min' && (
             <button type="button" className="task-min" data-sound="open" aria-label={`Restore window: ${title}`} onClick={() => windowAction('normal', 'open')}>
-              {title}
+              {/* D-41 (AC-147, L6-O2): below 641 px the button shows the short word; its name keeps the title */}
+              <span className="task-title">{title}</span>
+              <span className="task-short">Restore</span>
             </button>
           )}
         </nav>

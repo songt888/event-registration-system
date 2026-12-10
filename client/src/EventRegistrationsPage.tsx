@@ -53,7 +53,7 @@ export function EventRegistrationsPage() {
   return (
     <main>
       <h1>
-        {event.title}: {rows.length} registrations
+        {event.title}: {rows.length} {rows.length === 1 ? 'registration' : 'registrations'}
       </h1>
       <Link to={`/organizer/events/${id}/attendance`}>Attendance</Link>
       {checkInError && <p role="alert">{checkInError.message}</p>}

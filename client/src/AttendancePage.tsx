@@ -68,29 +68,34 @@ export function AttendancePage() {
             </tbody>
           </table>
           </div>
-          <div className="table-scroll">
-          <table>
-            <caption>Cancelled registrations</caption>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Cancelled at</th>
-                <th>Checked in at</th>
-              </tr>
-            </thead>
-            <tbody>
-              {cancelled.map((c) => (
-                <tr key={c.registrationId}>
-                  <td>{c.participant.name}</td>
-                  <td>{c.participant.email}</td>
-                  <td className="date">{time(c.cancelledAt)}</td>
-                  <td className="date">{c.checkedInAt && time(c.checkedInAt)}</td>
+          {/* D-41 (AC-144, G3): no empty table when nothing was cancelled */}
+          {cancelled.length === 0 ? (
+            <p>No cancelled registrations.</p>
+          ) : (
+            <div className="table-scroll">
+            <table>
+              <caption>Cancelled registrations</caption>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Cancelled at</th>
+                  <th>Checked in at</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-          </div>
+              </thead>
+              <tbody>
+                {cancelled.map((c) => (
+                  <tr key={c.registrationId}>
+                    <td>{c.participant.name}</td>
+                    <td>{c.participant.email}</td>
+                    <td className="date">{time(c.cancelledAt)}</td>
+                    <td className="date">{c.checkedInAt && time(c.checkedInAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            </div>
+          )}
         </>
       )}
     </main>
