@@ -94,6 +94,7 @@ These journeys supplement service/API/DB checks; they do not replace negative au
 | AC-147 / TEST-147 | At 320 px the minimized window's button shows "Restore" uncut inside the screen, and Logout stays on the Sound row, for both roles (L6-O2). | F-01 shell; NFR-09; D-41 (#268) | B, S3 (#268) | planned |
 | AC-148 / TEST-148 | The Edit form keeps what the owner typed when a late load answer arrives (the race behind random TEST-105 and TEST-107 failures). | F-08; FR-10, NFR-09; D-41 (#268) | B, S3 (#268) | planned |
 | AC-149 / TEST-149 | At 700, 1024 and 1280 px dates in the organizer list tables stay on one line inside their cell; wide tables scroll inside their window. | F-13; NFR-09; D-41 follow-up (#270) | B, S3 (#270) | planned |
+| AC-150 / TEST-150 | At 1280 px each My events row shows its action links on one line and its buttons on one line below them; the table fits its window. | F-13; NFR-09; D-41 follow-up (#276) | B, S3 (#276) | planned |
 
 ## 6. Coverage gaps and planned closure
 
@@ -130,7 +131,7 @@ This table records changes already visible in the merged baseline; it does not a
 | D-15, D-16; Issue #73, PRs #76 and #77 | Scope addition: one shared Y2K visual style for every S1 screen, a decorative 3D layer, self-hosted fonts and Web Audio sounds. F-03 Events list shows CD cases (contract v1.1). | No FR/BR/NFR, route, API or data change; no new AC/TEST ID. Existing tests still pass (`npm test` 67 of 67 at merge `934dc51`, recorded on Issue #75). |
 | CR-01 (Lab 7), #133 PR #184, #134 | Change request: new BR-10 time-conflict rule for F-04 (`docs/labs/lab-07/change-request.md`); F-04 contract 1.7, system SDS 1.2, SRS FR-06 and BR-10. | New BR-10 row and AC/TEST-57..61; no existing ID is renumbered or changed. |
 | D-40; #266 | Change request after the `v1.0.0` tag: a started event shows "Expired" instead of "Full" or the places text (AC-142, TEST-142; F-03 contract 1.4). Display only; API and rules unchanged. Ships as `v1.0.1`. | AC-142 row above |
-| D-41; #268 | Change request after the `v1.0.0` tag: the known layout glitches G1 to G4, L6-O1 and L6-O2 of the TEST-141 checklist and Lab 6 are fixed (AC-143 to AC-147, TEST-143 to TEST-147; F-13 contract 1.4), plus the Edit form load race found while running the suite (AC-148, TEST-148; F-08 contract 1.1). Display only; API, data and routes unchanged; TEST-22's heading text follows AC-145. Ships as `v1.0.1`. | AC-143 to AC-149 rows above (AC-149: #270) |
+| D-41; #268 | Change request after the `v1.0.0` tag: the known layout glitches G1 to G4, L6-O1 and L6-O2 of the TEST-141 checklist and Lab 6 are fixed (AC-143 to AC-147, TEST-143 to TEST-147; F-13 contract 1.4), plus the Edit form load race found while running the suite (AC-148, TEST-148; F-08 contract 1.1). Display only; API, data and routes unchanged; TEST-22's heading text follows AC-145. Ships as `v1.0.1`. | AC-143 to AC-150 rows above (AC-149: #270, AC-150: #276) |
 
 Issue #200 draft note (2026-11-27): AC/TEST ranges agreed by A and B: F-07 73–80, F-09 81–89, F-08 90–109; unused IDs stay unassigned. The S2 mappings above remain planned and are not verification evidence.
 
