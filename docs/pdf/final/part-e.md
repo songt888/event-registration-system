@@ -6,7 +6,7 @@
 |---|---|
 | Title | CPE 334 EN-009_P3 Event Registration and Attendance System: final release `v1.0.0` |
 | Access | YouTube, viewable by anyone with the link: [video] |
-| Assessed release | tag `v1.0.0`, commit [v1.0.0], on https://s47a6b53b-4d7hbszvwq-as.a.run.app |
+| Assessed release | tag `v1.0.0`, commit `160d9a3`, on https://s47a6b53b-4d7hbszvwq-as.a.run.app |
 | Length | [video] (maximum 4 minutes) |
 | Presenters | both students together, in the same room |
 

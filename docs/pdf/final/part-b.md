@@ -28,7 +28,7 @@ Every release is a reviewed PR from a staging branch into `main`, tagged on the 
 | `v0.2.0-lab7` | `861f01f` | #193 (2026-11-27 12:58) | Lab 7: CR-01, BR-10 `TIME_CONFLICT` | `s47a6b53b-00007-mkk` |
 | `v0.3.0-sprint2` | `7e34f1b` | #235 (2026-11-28 15:15) | Sprint 2: F-07 cancel, F-08 manage event, F-09 deadline | `s47a6b53b-00008-qrx` |
 | `v0.4.0-rc1` | `d2b5087` | #243 (2026-11-28 17:47) | D2 candidate: F-10 check-in | `s47a6b53b-00009-txn` |
-| `v1.0.0` | [v1.0.0] | [v1.0.0] | Final: F-11 attendance, F-12 summary, F-13 hardening | [v1.0.0] |
+| `v1.0.0` | `160d9a3` | #262 (2026-12-10 13:30) | Final: F-11 attendance, F-12 summary, F-13 hardening | `s47a6b53b-00010-zxb`, then `s47a6b53b-00011-p9c` after the durability redeploy |
 
 Merged PRs by base branch (from `gh pr list --state merged` on 2026-12-10, 11:00 UTC+7, 135 in total): sprint 1: 36, sprint 2: 12 plus 5 into feature branches, sprint 3: 11 plus 3 into feature branches, lab 5: 18, lab 6: 31, lab 7: 11, releases into `main`: 8.
 
@@ -58,7 +58,7 @@ FR-13, NFR-06; AC-120 to AC-127, D-37. B authored contract, red and green; A rev
 | Contract | #224, `9c2f111` to `8a3dc83` | `docs/s3-01-contracts-f10-f11` into `sprint-3-staging` | B | A reviewed it four times (three reviews dismissed by new pushes, then approved). Review fix `a94991a`: D-36 participant 403 and the cancel-after-start order, D-37 "checked in" means ACTIVE with a CheckIn row, TEST-114 split. Merged `846fabd` | 2026-11-28 15:43 |
 | Red | #254, `6cd763d` | `feature/s3-11-attendance-red` into `feature/s3-11-attendance` | B | Red run: `npm test` 6 failed, 153 passed (159), every failure the missing route (`expected 404 to be 200`); E2E TEST-126 and TEST-127 failed on the missing link and page. A requested changes (2026-12-10 03:12): "Checked in 1" also matched inside "Not yet checked in 1", so the count assertions could pass for the wrong reason. Fix `452ab1b` uses exact matches. Approved, merged `c841250` | 2026-12-10 03:40 |
 | Green | #257, `0d3d05e`, `72e18e7` | `feature/s3-11-attendance` into `sprint-3-staging` | B | Tested commit `0d3d05e`: `npm test` 164 passed (164), `npm run test:e2e` 30 passed, 0 failed, 0 skipped. Disclosed change: TEST-126 uses `participant4`, because `participant2` collided with TEST-119 through BR-10. A approved and merged `895c291`; Issue #246 closed | 2026-12-10 03:55 |
-| Release | [v1.0.0] | `sprint-3-staging` into `main` | A | [v1.0.0] | [v1.0.0] |
+| Release | #262, merge `160d9a3`, tag `v1.0.0` | `sprint-3-staging` into `main` | A | B checked the diff `main...sprint-3-staging` (63 files) against F-11 to F-13 at head `b81d1da`, after the sync PR #264, approved and merged by hand; CI `test-and-docker` and `e2e` green | 2026-12-10 13:30 |
 
 ## B.4 Contributions
 

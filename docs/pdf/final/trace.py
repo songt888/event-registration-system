@@ -97,7 +97,7 @@ def row_result(test_ids, found, manual):
         return f"INCOMPLETE: no run for {ranges(missing, 'TEST')}"
     if "SKIPPED" in runs:
         return f"SKIPPED ({runs.count('SKIPPED')} of {len(runs)})"
-    return f"PASS ({len(runs)} tests)"
+    return f"PASS ({len(runs)} test{'' if len(runs) == 1 else 's'})"
 
 
 def matrix(rows, found, manual, version):
@@ -135,12 +135,12 @@ def self_test():
     assert ids("TEST-57..TEST-61; TEST-03, draft TEST-81..89", TEST_RE) == {57, 58, 59, 60, 61, 3, 81, 82, 83, 84, 85, 86, 87, 88, 89}
     assert ranges({1, 2, 3, 5}, "TEST") == "TEST-01..03, TEST-05"
     found = by_test_id([("a.test.ts", "TEST-01 AC-01 logs in", "PASS"), ("b.spec.ts", "TEST-02 x", "FAIL"), ("a.test.ts", "TEST-03 y", "SKIPPED")])
-    assert row_result({1}, found, {}) == "PASS (1 tests)"
+    assert row_result({1}, found, {}) == "PASS (1 test)"
     assert row_result({1, 2}, found, {}).startswith("FAIL")
     assert row_result({1, 3}, found, {}).startswith("SKIPPED")
     assert row_result({1, 4}, found, {}) == "INCOMPLETE: no run for TEST-04"
     assert row_result({1, 4}, found, {4: "PASS"}) == "PASS (2 tests)"
-    assert row_result({5, 6}, by_test_id([("c.test.ts", "TEST-05 TEST-06 both", "PASS")]), {}) == "PASS (1 tests)"
+    assert row_result({5, 6}, by_test_id([("c.test.ts", "TEST-05 TEST-06 both", "PASS")]), {}) == "PASS (1 test)"
     assert row_result(set(), found, {}) == "INCOMPLETE: no TEST ID"
     rows = [["NFR-07 Errors", "F-01", "S1", "AC-02 (samples)", "Matching numbered tests; TEST-03"],
             ["NFR-06 Restart", "F-11", "S1", "none", "Planned restart check"],

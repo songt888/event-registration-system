@@ -8,8 +8,8 @@ Team EN-009_P3, section &lt;section&gt;. Theme 3: organizers publish events with
 |---|---|
 | Students | Kirakit Kingkaew 67070503460 (A), Nattakit Prasertsak 67070503413 (B) |
 | Repository | https://github.com/songt888/event-registration-system |
-| Submitted release | tag `v1.0.0` on merge commit [v1.0.0] (release PR [v1.0.0]) |
-| Deployed URL and version | https://s47a6b53b-4d7hbszvwq-as.a.run.app, Cloud Run revision [v1.0.0] serving `v1.0.0` |
+| Submitted release | tag `v1.0.0` on merge commit `160d9a3` (release PR #262) |
+| Deployed URL and version | https://s47a6b53b-4d7hbszvwq-as.a.run.app, Cloud Run revision `s47a6b53b-00011-p9c` serving `v1.0.0` (image built from `160d9a3`) |
 | Demonstration video | [video] |
 
 No password, token, cookie, connection string or key appears in this PDF or its figures. Accounts are named by label only; all data is synthetic. Safe test accounts are given through the private course handoff and the local seed procedure (Part D).
