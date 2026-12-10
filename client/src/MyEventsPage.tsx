@@ -106,6 +106,7 @@ export function MyEventsPage() {
                   <td><span className={`led led-${e.status.toLowerCase()}`}>{e.status}</span></td>
                   <td className="actions">
                     <Link to={`/organizer/events/${e.id}/registrations`}>Registrations</Link>{' '}
+                    <Link to={`/organizer/events/${e.id}/attendance`}>Attendance</Link>{' '}
                     {(e.status === 'DRAFT' || e.status === 'PUBLISHED') && upcoming(e) && (
                       <Link to={`/organizer/events/${e.id}/edit`}>Edit</Link>
                     )}{' '}

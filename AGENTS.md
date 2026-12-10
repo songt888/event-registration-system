@@ -55,6 +55,7 @@ docker compose up --build        # whole app in Docker on :3000 (needs root .env
 npm run dev                      # server and client
 npm test                         # unit + API/DB integration (uses DATABASE_URL_TEST, a separate test database, never the dev one)
 npm run test:e2e                 # Playwright (uses DATABASE_URL_E2E, reset and seeded before each run)
+npm run bench                    # NFR-05: empties DATABASE_URL_TEST, seeds 1,000 events, prints p95 of GET /api/events; exits 1 if p95 >= 500 ms
 ```
 
 ## Definition of Done

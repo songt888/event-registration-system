@@ -40,7 +40,8 @@ export function LoginPage() {
       setFieldErrors(Object.fromEntries((apiErr.details ?? []).map((d) => [d.field, d.message])));
       setError(apiErr.message);
       // AC-70: a 400 is a typing problem, so the password stays; after a refused sign-in (401) it is cleared.
-      if (apiErr.status !== 400) setPassword('');
+      // A 429 (F-13) is not a refused password, so it stays too (F-13 section 6).
+      if (apiErr.status !== 400 && apiErr.status !== 429) setPassword('');
     } finally {
       setSubmitting(false);
     }

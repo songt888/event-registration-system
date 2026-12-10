@@ -12,6 +12,7 @@ import {
   getEvent,
   listMyEvents,
   listPublishedEvents,
+  organizerSummary,
   parseCreateEvent,
   parseEditEvent,
   publishEvent,
@@ -49,6 +50,21 @@ eventsRouter.get(
   requireSession,
   asyncHandler(async (_req, res) => {
     res.json({ events: await listPublishedEvents(prisma) });
+  }),
+);
+
+// F-12: the request names no user, event or time (NFR-03), so any query string or body is a 400 after the guards.
+eventsRouter.get(
+  '/organizer/summary',
+  organizer,
+  asyncHandler(async (req, res) => {
+    const unexpected = Object.keys(req.query);
+    if (unexpected.length) throw validationError(unexpected.map((field) => ({ field, message: 'Unknown field' })));
+    // No body parser runs on this GET, so a body is detected from its headers.
+    if (req.headers['transfer-encoding'] !== undefined || Number(req.headers['content-length'] ?? 0) > 0) {
+      throw validationError([{ field: 'body', message: 'Unknown field' }]);
+    }
+    res.json(await organizerSummary(prisma, res.locals.user.id, new Date()));
   }),
 );
 
