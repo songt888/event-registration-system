@@ -15,7 +15,7 @@ Release under test: tag `v1.0.1`, Cloud Run revision [v1.0.1], URL https://s47a6
 | UAT-07 | in 3 days, 10:00 |
 | UAT-08 | in 4 days, 10:00 |
 | UAT-09 | in 5 days, 10:00 |
-| UAT-10, UAT-11 | today, 30 minutes from now (check-in opens 60 minutes before the start) |
+| UAT-10, UAT-11 | today, 55 minutes from now (check-in opens 60 minutes before the start) |
 
 ## Cases
 
@@ -104,7 +104,8 @@ Not covered by manual UAT (automated tests in the repo): concurrent requests for
 
 - **Purpose:** the organizer checks in a registered participant during the check-in window; the attendance report counts every state, and the rules on check-in and cancellation hold.
 - **Roles and accounts:** Organizer One, Participant 3, Participant 4.
-- **Synthetic inputs:** Title `UAT-<XX>-10-<HHMM>`; Location `UAT room 10`; Starts at: today, 30 minutes from now; Capacity `3`.
+- **Synthetic inputs:** Title `UAT-<XX>-10-<HHMM>`; Location `UAT room 10`; Starts at: today, 55 minutes from now; Capacity `3`.
+- **Timing:** finish steps 1 to 7 before the start time.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -162,6 +163,8 @@ Leave this event in place for UAT-11 and UAT-12.
 | 2 | Try an 11th time. | `Too many attempts. Try again in 15 minutes.` |
 | 3 | Sign in as Participant 3 with the correct password. | Sign-in works: the limit applies only to the email that failed. |
 
+In step 2, if the 11th attempt is not refused, try up to 5 more times and write down how many attempts it took.
+
 ---
 
 ## Re-test of the Lab 6 accepted defects
@@ -178,4 +181,19 @@ Each was fixed in `v0.1.3-lab6` and retested PASS by Est on 2026-11-27. This re-
 
 | Case | Tester | Time (UTC+7) | Revision | Result (PASS/FAIL) | Finding Issue |
 |---|---|---|---|---|---|
-| UAT-01 to UAT-13, RT-1 to RT-3 | | | [v1.0.1] | | |
+| UAT-01 | | | [v1.0.1] | | |
+| UAT-02 | | | [v1.0.1] | | |
+| UAT-03 | | | [v1.0.1] | | |
+| UAT-04 | | | [v1.0.1] | | |
+| UAT-05 | | | [v1.0.1] | | |
+| UAT-06 | | | [v1.0.1] | | |
+| UAT-07 | | | [v1.0.1] | | |
+| UAT-08 | | | [v1.0.1] | | |
+| UAT-09 | | | [v1.0.1] | | |
+| UAT-10 | | | [v1.0.1] | | |
+| UAT-11 | | | [v1.0.1] | | |
+| UAT-12 | | | [v1.0.1] | | |
+| UAT-13 | | | [v1.0.1] | | |
+| RT-1 | | | [v1.0.1] | | |
+| RT-2 | | | [v1.0.1] | | |
+| RT-3 | | | [v1.0.1] | | |
