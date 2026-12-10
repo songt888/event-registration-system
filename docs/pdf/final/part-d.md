@@ -20,8 +20,45 @@ No required test is skipped, disabled or weakened.
 
 Two test excerpts (both run in the suites above):
 
-- Domain rule, cross-feature: [excerpt to choose: TEST-126 attendance counts after check-in and cancellation, `e2e/attendance.spec.ts`, or TEST-13 capacity under the row lock].
-- Access restriction: [excerpt to choose: TEST-123 another organizer gets 403 on the attendance report, `server/src/attendance.int.test.ts`].
+Domain rule, capacity under concurrent requests (BR-02, D-10): 20 participants register at the same moment for 5 places; exactly 5 ACTIVE rows are stored and the other 15 get 409 `EVENT_FULL` (`server/src/registrations.limits.int.test.ts`).
+
+```ts
+it('TEST-37 AC-37 stores exactly 5 ACTIVE registrations when 20 participants register at once for capacity 5', async () => {
+  const e = await publishedEvent(5);
+  const ps = [];
+  for (let i = 1; i <= 20; i++) ps.push(await login(`p${i}@example.com`));
+
+  const results = await Promise.all(ps.map((p) => register(e.id, p.cookie)));
+
+  expect(results.filter((r) => r.status === 201)).toHaveLength(5);
+  const rejected = results.filter((r) => r.status !== 201);
+  expect(rejected).toHaveLength(15);
+  for (const r of rejected) {
+    expect(r.status).toBe(409);
+    expect(errorBody(r).code).toBe('EVENT_FULL');
+  }
+  const rows = await prisma.registration.findMany({ where: { eventId: e.id, status: 'ACTIVE' } });
+  expect(rows).toHaveLength(5);
+  expect(new Set(rows.map((r) => r.participantId)).size).toBe(5);
+}, 60000);
+```
+
+Access restriction on the attendance report (F-11): a participant and another organizer are refused for every event state, a missing or hidden event reads as not found for another organizer, and a malformed id is a 400 (`server/src/attendance.int.test.ts`).
+
+```ts
+it('TEST-123 AC-123 refuses participants, another organizer and a malformed id without attendance data', async () => {
+  // o owns the four events; o2 is another organizer; p1 is a participant.
+  for (const id of [published.id, draft.id, MISSING]) expectError(await report(id, p1.cookie), 403, 'FORBIDDEN');
+  for (const id of [published.id, closed.id]) expectError(await report(id, o2.cookie), 403, 'FORBIDDEN');
+  for (const id of [draft.id, cancelledEvent.id, MISSING]) expectError(await report(id, o2.cookie), 404, 'EVENT_NOT_FOUND');
+
+  const bad = await report('not-a-uuid', o.cookie);
+  expect(bad.status).toBe(400);
+  expect(errorBody(bad).code).toBe('VALIDATION_ERROR');
+});
+```
+
+The TEST-123 excerpt leaves out the sign-in and seeding lines and two checks on the 400 body; the full test is in the file named above.
 
 NFR measurements against their SRS targets are in Part C (traceability matrix). The NFR-09 checklist on the Sprint 2 and 3 screens (TEST-141) passed 23 of 23 checks on `b28b8ed` (#258, `docs/sprints/sprint-3/evidence/nfr-09/README.md`).
 
@@ -71,8 +108,6 @@ Open critical or major defects at submission: none known before UAT; [UAT]. Bloc
 | TD-3 | test debt (A's review of #277) | TEST-150 checks the positions of the action links and buttons but not that every expected control is present on a draft and a published row | a missing control would not fail TEST-150 (other tests open each control) | assert the expected controls per row first |
 | E-1 | proposed enhancement | Concert-style event cards (date tile, "Last place" badge, a stage background in place of the floating discs), discussed on #252; A agreed to the glitch fixes only for `v1.0.1` | look and feel only | design spec ready; build after submission |
 
-G1 to G4, L6-O1 and L6-O2, the known limitations of `v1.0.0`, are fixed in `v1.0.1` and listed as resolved in D.3.
-
 TD-1 (Lab 7: E2E outside the required check) was resolved by the CI job `e2e` (D-39, PR #220), shipped in `v0.3.0-sprint2`; it is listed here only so the Lab 7 register stays complete.
 
 ## D.5 Deployment and post-deployment checks
@@ -93,8 +128,8 @@ Durable data (NFR-06): the check-in written by E-E is read back after a redeploy
 
 | Check | Before | After | Result |
 |---|---|---|---|
-| Redeploy of the same digest at 21:52 (revision `s47a6b53b-00013-wjh`), `verify` at 21:55 | participant3 `checkedInAt` `2026-12-10T14:37:47.944Z` | same `checkedInAt` | PASS |
-| Restart: the service scaled to zero (22:13: 0 instances), the next request started a new instance (22:14:54 "Starting new instance. Reason: AUTOSCALING"), then `verify` | the same value | same `checkedInAt`, HTTP 200 | PASS |
+| Redeploy of the same digest at 21:52 (revision `s47a6b53b-00013-wjh`), `verify` at 21:55 | participant3 checked in at `2026-12-10T14:37:47.944Z` | the same time | PASS |
+| Restart: the service scaled to zero (22:13: 0 instances), the next request started a new instance (22:14:54 "Starting new instance. Reason: AUTOSCALING"), then `verify` | the same time | the same time, HTTP 200 | PASS |
 
 `v1.0.0` (merge `160d9a3`, #262, deploy run 48487863419): attempt 1 failed on R-1 (D.3), attempt 2 passed; revision `s47a6b53b-00010-zxb`, then `00011-p9c` after its redeploy; smoke 3 PASS; E-E 21 passed, 0 failed at 15:40 (`docs/sprints/sprint-3/evidence/e-e-v1.0.0-2026-12-10.txt`); its check-in was also read back after a redeploy and after a cold start.
 
