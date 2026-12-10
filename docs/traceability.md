@@ -86,6 +86,7 @@ These journeys supplement service/API/DB checks; they do not replace negative au
 | AC-105 / TEST-105 | The owner edits title and capacity from My events; the new values stay after a reload. | F-08; FR-10, NFR-09 | B, S2-01 contract draft (#200); code in S2-04 | planned only; not run |
 | AC-106 / TEST-106 | The owner closes one event and cancels another; a participant sees "This event is closed." without Register and no longer sees the cancelled event. | F-08; FR-10, NFR-09 | B, S2-01 contract draft (#200); code in S2-04 | planned only; not run |
 | AC-107 / TEST-107 | A capacity below the registered count shows the `CAPACITY_BELOW_ACTIVE` message and keeps the typed values. | F-08; FR-10, BR-02, NFR-09 | B, S2-01 contract draft (#200); code in S2-04 | planned only; not run |
+| AC-142 / TEST-142 | A started event shows "Expired" instead of "Full" or the places text on the Events and Event detail screens (UI-only, mocked list). | F-03; FR-05 UI; D-40; v1.0.1 change request (#266) | A, S3 (#266) | planned |
 
 ## 6. Coverage gaps and planned closure
 
@@ -121,6 +122,7 @@ This table records changes already visible in the merged baseline; it does not a
 | QA PR #72, Issue #40 | S1 run on staging `c1ee1ce`: build, `npm test` 67 of 67, E2E 5 of 5, TEST-15/37 five runs; NFR-06/08/09 checks added. | S1 rows above now state verified results with a link to the results file. |
 | D-15, D-16; Issue #73, PRs #76 and #77 | Scope addition: one shared Y2K visual style for every S1 screen, a decorative 3D layer, self-hosted fonts and Web Audio sounds. F-03 Events list shows CD cases (contract v1.1). | No FR/BR/NFR, route, API or data change; no new AC/TEST ID. Existing tests still pass (`npm test` 67 of 67 at merge `934dc51`, recorded on Issue #75). |
 | CR-01 (Lab 7), #133 PR #184, #134 | Change request: new BR-10 time-conflict rule for F-04 (`docs/labs/lab-07/change-request.md`); F-04 contract 1.7, system SDS 1.2, SRS FR-06 and BR-10. | New BR-10 row and AC/TEST-57..61; no existing ID is renumbered or changed. |
+| D-40; #266 | Change request after the `v1.0.0` tag: a started event shows "Expired" instead of "Full" or the places text (AC-142, TEST-142; F-03 contract 1.4). Display only; API and rules unchanged. Ships as `v1.0.1`. | AC-142 row above |
 
 Issue #200 draft note (2026-11-27): AC/TEST ranges agreed by A and B: F-07 73–80, F-09 81–89, F-08 90–109; unused IDs stay unassigned. The S2 mappings above remain planned and are not verification evidence.
 
