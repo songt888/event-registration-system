@@ -52,7 +52,7 @@ Run `python3 deploy/e_e_final.py https://s47a6b53b-4d7hbszvwq-as.a.run.app run` 
 | E-E-5 | Login limit on a synthetic address with no account (F-13) | 10 × 401, then 429 `TOO_MANY_ATTEMPTS` | |
 | E-E-6 | No private fields | no `passwordHash`, `checkedInById`, `tokenHash` | |
 
-Rehearsal on 2026-12-10 against a local build of `sprint-3-staging` `a284fc2` (dev database, freshly seeded): `run` 21 passed, 0 failed; after a server restart, `verify` 2 passed, 0 failed (the same `checkedInAt` read back). A local restart is not a Cloud Run redeploy, so section 5 still runs on production.
+Rehearsal on 2026-12-10 against a local build of `sprint-3-staging` `a284fc2` (dev database), with the read-only `verify`: `run` 21 passed, 0 failed; after a server restart, `verify` 1 passed; after a second restart, `verify` 1 passed (both read back the `checkedInAt` that `run` printed); then `cleanup` 1 passed, 0 failed. A local restart is not a Cloud Run redeploy, so section 5 still runs on production.
 
 Accounts used: organizer1, organizer2, participant2 to participant4. participant1 is kept free for the video and UAT, so BR-10 does not block them.
 
@@ -62,8 +62,10 @@ Accounts used: organizer1, organizer2, participant2 to participant4. participant
 |---|---|---|
 | 5.1 | Before: event id and participant3 `checkedInAt` printed by section 4 | |
 | 5.2 | Redeploy the same commit: Actions, `Deploy to Google Cloud`, Run workflow on `main` (no new commit, so 2.5 holds); new revision id | |
-| 5.3 | After: `python3 deploy/e_e_final.py <URL> verify <event id>` reads the same check-in (E-E-7), then cancels the synthetic event | |
+| 5.3 | After: `python3 deploy/e_e_final.py <URL> verify <event id>` reads the same check-in (E-E-7) | |
 | 5.4 | Before and after values equal | |
+| 5.5 | Restart the revision (Issue #250), then run `verify <event id>` again: same `checkedInAt` as 5.1 | |
+| 5.6 | `python3 deploy/e_e_final.py <URL> cleanup <event id>` cancels the synthetic event | |
 
 ## 6. Closing
 

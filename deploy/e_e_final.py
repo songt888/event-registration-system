@@ -2,8 +2,10 @@
 
 Usage:
   python3 deploy/e_e_final.py <service URL> run                E-E-0 to E-E-6; prints the event id to keep for `verify`
-  python3 deploy/e_e_final.py <service URL> verify <event id>  E-E-7 after the redeploy: the check-in is still stored; then
-                                                              cancels the event so the two participants hold no ACTIVE row
+  python3 deploy/e_e_final.py <service URL> verify <event id>  E-E-7, read only: the check-in is still stored; run it after the
+                                                              redeploy and again after the revision restart
+  python3 deploy/e_e_final.py <service URL> cleanup <event id> cancels the synthetic event so the two participants hold no
+                                                              ACTIVE row (BR-10); run it last, as it ends what verify reads
 The demo password is read with getpass and never printed, logged or stored. Accounts: organizer1, organizer2,
 participant2, participant3, participant4 (participant1 is left for the video and UAT, so BR-10 never blocks them).
 Exit code 1 when any check fails.
@@ -141,7 +143,7 @@ def run(password):
     check("no passwordHash, checkedInById or tokenHash in the attendance body",
           not any(k in text for k in ("passwordHash", "checkedInById", "tokenHash")), "private field present")
 
-    print(f"\nKeep for `verify` after the redeploy: event \"{title}\" id {eid}, participant3 checkedInAt {checked_at}")
+    print(f"\nKeep for `verify` and `cleanup`: event \"{title}\" id {eid}, participant3 checkedInAt {checked_at}")
     return summary()
 
 
@@ -153,6 +155,11 @@ def verify(password, eid):
     check("participant3 is still CHECKED_IN with a checkedInAt", status == 200 and row.get("attendance") == "CHECKED_IN"
           and bool(row.get("checkedInAt")), f"{status} {row}")
     print(f"  checkedInAt read back: {row.get('checkedInAt')}  counts: {body.get('counts')}")
+    return summary()
+
+
+def cleanup(password, eid):
+    org1 = Client("organizer1@example.com", password)
     section("cleanup: cancel the synthetic event so participant3 and participant4 hold no ACTIVE row (BR-10)")
     status, body = org1.call("POST", f"/api/events/{eid}/cancel", {})
     check("owner cancels the event with 200", status == 200, f"{status} {code(body)}")
@@ -160,7 +167,7 @@ def verify(password, eid):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[2] not in ("run", "verify") or (sys.argv[2] == "verify" and len(sys.argv) < 4):
+    if len(sys.argv) < 3 or sys.argv[2] not in ("run", "verify", "cleanup") or (sys.argv[2] != "run" and len(sys.argv) < 4):
         sys.exit(__doc__)
     secret = getpass.getpass("Demo password (shared by the demo accounts; not shown): ")
-    sys.exit(run(secret) if sys.argv[2] == "run" else verify(secret, sys.argv[3]))
+    sys.exit(run(secret) if sys.argv[2] == "run" else {"verify": verify, "cleanup": cleanup}[sys.argv[2]](secret, sys.argv[3]))
