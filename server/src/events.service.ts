@@ -1,6 +1,7 @@
 import type { Event, Prisma, PrismaClient } from '@prisma/client';
 import { z } from 'zod';
 import { AppError, forbidden, validationError, zodDetails } from './lib/errors.js';
+import { CHECKIN_CLOSES_MS } from './registrations.service.js';
 
 type Db = Pick<PrismaClient, 'event'>;
 
@@ -95,6 +96,35 @@ async function listEvents(db: Db, where: Prisma.EventWhereInput) {
     include: withActiveCount,
   });
   return events.map(toPayload);
+}
+
+// F-12 (FR-14, D-37): the owner's events with counts computed on read. Per event, an ACTIVE registration is checked in
+// (has a CheckIn), a no-show (no CheckIn and now >= startsAt + 6 h, D-36) or not yet checked in; a CANCELLED one counts
+// only as cancelled, even if it kept a CheckIn from before an event cancel. totals sums the rows.
+export async function organizerSummary(db: Db, ownerId: string, now: Date) {
+  const events = await db.event.findMany({
+    where: { ownerId },
+    orderBy: [{ startsAt: 'asc' }, { id: 'asc' }],
+    include: { registrations: { select: { status: true, checkIn: { select: { id: true } } } } },
+  });
+  const totals = { registered: 0, checkedIn: 0, notYetCheckedIn: 0, noShow: 0, cancelled: 0 };
+  const rows = events.map((e) => {
+    const windowEnded = now.getTime() >= e.startsAt.getTime() + CHECKIN_CLOSES_MS;
+    const c = { registered: 0, checkedIn: 0, notYetCheckedIn: 0, noShow: 0, cancelled: 0 };
+    for (const r of e.registrations) {
+      if (r.status === 'CANCELLED') c.cancelled += 1;
+      else {
+        c.registered += 1;
+        if (r.checkIn) c.checkedIn += 1;
+        else if (windowEnded) c.noShow += 1;
+        else c.notYetCheckedIn += 1;
+      }
+    }
+    for (const k of Object.keys(totals) as (keyof typeof totals)[]) totals[k] += c[k];
+    const { id, title, status, startsAt, capacity } = e;
+    return { id, title, status, startsAt, capacity, remainingPlaces: capacity - c.registered, ...c };
+  });
+  return { totals, events: rows };
 }
 
 // D-13: a DRAFT or CANCELLED event is visible only to its owner; to anyone else it is indistinguishable from a missing event.

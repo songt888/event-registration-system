@@ -135,8 +135,8 @@ Detailed behavior is in `docs/sprints/sprint-3/f-10-checkin.md` and `f-11-attend
 | Screens | Event registrations gets a Check-in column with a Check in button (F-10); new Attendance page `/organizer/events/:id/attendance`, linked from My events and Event registrations (F-11) | F-10, F-11 |
 | New 409 codes | `REGISTRATION_NOT_ACTIVE`, `ALREADY_CHECKED_IN`, `OUTSIDE_CHECKIN_WINDOW` | F-10 |
 
-### 2.5 Sprint 3 summary and hardening (planned; F-12 and F-13 contract drafts in #206)
-Detailed behavior is in `docs/sprints/sprint-3/f-12-dashboard.md` and `f-13-hardening.md`. Nothing here is implemented or verified.
+### 2.5 Sprint 3 summary and hardening (F-12 implemented in #248; F-13 login limit implemented in #247, bench and NFR-09 checklist planned in #249)
+Detailed behavior is in `docs/sprints/sprint-3/f-12-dashboard.md` and `f-13-hardening.md`. F-12 and the F-13 login limit are implemented; the bench and the NFR-09 checklist are not run yet (#249).
 
 | Item | Planned design | Feature |
 |---|---|---|
@@ -361,3 +361,4 @@ flowchart LR
 | 1.3 draft | 2026-11-27 | Issue #200 contract preparation: mark S2 data additions, API error codes, endpoint additions, Event response fields and authorization as planned from D-33..D-35. F-07/F-09 are A's drafts; F-08 remains B-owned. Configuration examples omit connection credentials and seed-password values. No S2 behavior is implemented or verified. | A (songt888) | Pending B (stickkersz) |
 | 1.4 draft | 2026-11-27 | F-08 contract (#200): 409 codes `EVENT_NOT_EDITABLE`, `EVENT_NOT_PUBLISHED`, `ALREADY_CLOSED`; F-08 AC per endpoint in 4.4; F-08 permissions in 5.3. Planned only, nothing implemented. | B (stickkersz) | Pending A (songt888) |
 | 1.5 | 2026-12-08 | F-13 green (#247): 429 `TOO_MANY_ATTEMPTS` in 4.2; rate limiting moved from the S1 limitations to implemented, with the D-38 and in-process counter limitations | A (songt888) | B (stickkersz) on the green PR |
+| 1.6 | 2026-12-10 | F-12 green (#248): section 2.5 marks `GET /api/organizer/summary` and the Summary screen implemented | A (songt888) | B (stickkersz) on the green PR |
