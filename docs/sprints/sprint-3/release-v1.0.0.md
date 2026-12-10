@@ -8,11 +8,11 @@ Each "Record" cell is filled during the release with the real value; an empty ce
 
 | # | Check | How | Record |
 |---|---|---|---|
-| 1.1 | S3-05 F-11 green merged into `sprint-3-staging` (#246) | PR link | |
-| 1.2 | S3-07 F-12 green merged, including TEST-134 (#248) | PR link | |
+| 1.1 | S3-05 F-11 green merged into `sprint-3-staging` (#246) | PR link | #257, merge `895c291`, done 2026-12-10 |
+| 1.2 | S3-07 F-12 green merged, including TEST-134 (#248) | PR link | #259, merge `a284fc2`, done 2026-12-10 |
 | 1.3 | S3-08 bench TEST-140 and NFR-09 checklist TEST-141 merged (#249) | PR link | |
 | 1.4 | S3-06 F-13a merged (#247) | #253, merge `b2c59dd` | done 2026-12-10 |
-| 1.5 | Dependabot #245 (`actions/setup-node` 7.1.0 to 7.2.0) decided: merged through staging or closed, so no open PR changes CI after the tag | PR state | |
+| 1.5 | Dependabot #245 (`actions/setup-node` 7.1.0 to 7.2.0) decided: merged through staging or closed, so no open PR changes CI after the tag | PR state | closed without merging on 2026-12-10 (it targets the retired `lab5-staging`); CI stays unchanged until v1.0.0 |
 | 1.6 | `main` has no commit that staging lacks (else a sync PR first, deployment.md 6 step 3) | `git log origin/sprint-3-staging..origin/main --oneline` is empty | |
 | 1.7 | Full local run on the staging head: `npm run build`, `npm test`, `npm run test:e2e`, `npm run bench` | counts and commit | |
 | 1.8 | Migrations only add tables or columns (D-20) | `git diff v0.4.0-rc1 origin/sprint-3-staging -- server/prisma/migrations` | |
@@ -51,6 +51,8 @@ Run `python3 deploy/e_e_final.py https://s47a6b53b-4d7hbszvwq-as.a.run.app run` 
 | E-E-4 | Backend protection | 403, 403, 403, 401 | |
 | E-E-5 | Login limit on a synthetic address with no account (F-13) | 10 × 401, then 429 `TOO_MANY_ATTEMPTS` | |
 | E-E-6 | No private fields | no `passwordHash`, `checkedInById`, `tokenHash` | |
+
+Rehearsal on 2026-12-10 against a local build of `sprint-3-staging` `a284fc2` (dev database, freshly seeded): `run` 21 passed, 0 failed; after a server restart, `verify` 2 passed, 0 failed (the same `checkedInAt` read back). A local restart is not a Cloud Run redeploy, so section 5 still runs on production.
 
 Accounts used: organizer1, organizer2, participant2 to participant4. participant1 is kept free for the video and UAT, so BR-10 does not block them.
 
