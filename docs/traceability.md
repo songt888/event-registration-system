@@ -87,6 +87,11 @@ These journeys supplement service/API/DB checks; they do not replace negative au
 | AC-106 / TEST-106 | The owner closes one event and cancels another; a participant sees "This event is closed." without Register and no longer sees the cancelled event. | F-08; FR-10, NFR-09 | B, S2-01 contract draft (#200); code in S2-04 | planned only; not run |
 | AC-107 / TEST-107 | A capacity below the registered count shows the `CAPACITY_BELOW_ACTIVE` message and keeps the typed values. | F-08; FR-10, BR-02, NFR-09 | B, S2-01 contract draft (#200); code in S2-04 | planned only; not run |
 | AC-142 / TEST-142 | A started event shows "Expired" instead of "Full" or the places text on the Events and Event detail screens (UI-only, mocked list). | F-03; FR-05 UI; D-40; v1.0.1 change request (#266) | A, S3 (#266) | planned |
+| AC-143 / TEST-143 | At 1280 px the organizer list tables (My events, Summary, Attendance, Event registrations) end inside their window, every My events action is inside its cell, and no header or date word is split (G1, G2). | F-13; NFR-09; D-41; v1.0.1 change request (#268) | B, S3 (#268) | planned |
+| AC-144 / TEST-144 | Attendance shows "No cancelled registrations." instead of an empty Cancelled registrations table (G3). | F-11; NFR-09; D-41 (#268) | B, S3 (#268) | planned |
+| AC-145 / TEST-145 | The Event registrations heading is singular for one registration (G4). | F-06; NFR-09; D-41 (#268) | B, S3 (#268) | planned |
+| AC-146 / TEST-146 | From 641 to 767 px the taskbar keeps Logout on the Events row for both roles (L6-O1). | F-01 shell; NFR-09; D-41 (#268) | B, S3 (#268) | planned |
+| AC-147 / TEST-147 | At 320 px the minimized window's button shows "Restore" uncut inside the screen, and Logout stays on the Sound row, for both roles (L6-O2). | F-01 shell; NFR-09; D-41 (#268) | B, S3 (#268) | planned |
 
 ## 6. Coverage gaps and planned closure
 
@@ -123,6 +128,7 @@ This table records changes already visible in the merged baseline; it does not a
 | D-15, D-16; Issue #73, PRs #76 and #77 | Scope addition: one shared Y2K visual style for every S1 screen, a decorative 3D layer, self-hosted fonts and Web Audio sounds. F-03 Events list shows CD cases (contract v1.1). | No FR/BR/NFR, route, API or data change; no new AC/TEST ID. Existing tests still pass (`npm test` 67 of 67 at merge `934dc51`, recorded on Issue #75). |
 | CR-01 (Lab 7), #133 PR #184, #134 | Change request: new BR-10 time-conflict rule for F-04 (`docs/labs/lab-07/change-request.md`); F-04 contract 1.7, system SDS 1.2, SRS FR-06 and BR-10. | New BR-10 row and AC/TEST-57..61; no existing ID is renumbered or changed. |
 | D-40; #266 | Change request after the `v1.0.0` tag: a started event shows "Expired" instead of "Full" or the places text (AC-142, TEST-142; F-03 contract 1.4). Display only; API and rules unchanged. Ships as `v1.0.1`. | AC-142 row above |
+| D-41; #268 | Change request after the `v1.0.0` tag: the known layout glitches G1 to G4, L6-O1 and L6-O2 of the TEST-141 checklist and Lab 6 are fixed (AC-143 to AC-147, TEST-143 to TEST-147; F-13 contract 1.3). Display only; API, data and routes unchanged; TEST-22's heading text follows AC-145. Ships as `v1.0.1`. | AC-143 to AC-147 rows above |
 
 Issue #200 draft note (2026-11-27): AC/TEST ranges agreed by A and B: F-07 73–80, F-09 81–89, F-08 90–109; unused IDs stay unassigned. The S2 mappings above remain planned and are not verification evidence.
 
