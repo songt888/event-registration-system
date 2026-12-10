@@ -89,3 +89,29 @@ test('TEST-107 AC-107 shows the capacity floor message and keeps the typed value
   await expect(page.getByLabel('Location')).toHaveValue('Room 301');
   await expect(page.getByLabel('Description')).toHaveValue('Created for the F-08 E2E tests.');
 });
+
+// AC-148 (D-41, #268): React StrictMode in development loads the event twice. The first answer is held back so it
+// arrives after the owner has typed; a late answer must not put the stored values back (it made TEST-105 and TEST-107
+// fail at random). Later loads pass at once.
+test('TEST-148 AC-148 a late load answer does not overwrite what the owner typed in Edit', async ({ page }) => {
+  const title = 'E2E late load event';
+  await signIn(page, 'organizer1@example.com');
+  const id = await createPublished(page, title, 41);
+  let held = false;
+  await page.route(`**/api/events/${id}`, async (route) => {
+    if (route.request().method() !== 'GET' || held) return route.continue();
+    held = true;
+    const response = await route.fetch();
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.fulfill({ response });
+  });
+
+  await page.goto(`/organizer/events/${id}/edit`);
+  await expect(page.getByLabel('Title')).toHaveValue(title);
+  await page.getByLabel('Capacity').fill('7');
+  await page.waitForTimeout(2000);
+  await expect(page.getByLabel('Capacity')).toHaveValue('7');
+  await page.getByRole('button', { name: /^Save/ }).click();
+  await expect(page).toHaveURL(/\/organizer\/events$/);
+  await expect(page.getByRole('row').filter({ hasText: title }).getByText('7 of 7')).toBeVisible();
+});
