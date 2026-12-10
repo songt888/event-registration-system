@@ -650,3 +650,54 @@ td:nth-child(3) { max-width: 12rem; }
 /* F-09 (#204, AC-89): the My events table gains a Registration deadline column. Fixed layout keeps the
    seven columns inside the L6-13 width budget (TEST-65): cells wrap and the actions never leave the viewport. */
 .events-table table { table-layout: fixed; }
+
+/* D-41 (#252, AC-143, G1 and G2): organizer list tables fit their window at 1280 px.
+   The list-table pages open in a wider window, at most 76rem (Layout adds .wm-wide by route, so it is wide from the
+   first frame; maximize still wins because .wm-max is not .wm-normal);
+   below that width the table-scroll box scrolls the table inside the window, so the page never scrolls sideways.
+   Headers wrap only between words. My events' action cell wraps. */
+.wm-normal.wm-wide { max-width: min(76rem, calc(100vw - 1.2rem)); }
+main th, main td.date { overflow-wrap: normal; }
+main th.one-line { white-space: nowrap; } /* "No-show" would otherwise break after its hyphen */
+.events-table td.actions { white-space: normal; }
+.events-table td.actions button { margin: 0.2rem 0.5rem 0.2rem 0; }
+
+/* D-41 (AC-146, L6-O1): from 641 to 767 px the taskbar stays one row: tighter links and buttons, and the signed-in
+   name gives up space first (it ends with an ellipsis; the full name is still read by screen readers). */
+@media (min-width: 641px) and (max-width: 767px) {
+  header { flex-wrap: nowrap; gap: 0.4rem; }
+  header nav { flex-wrap: nowrap; min-width: 0; gap: 0.3rem; }
+  header nav a { padding: 0.2rem 0.45rem; white-space: nowrap; }
+  header > span:first-of-type { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  header button { flex: none; padding: 0.2rem 0.6rem; }
+}
+
+/* D-41 (AC-147, L6-O2): the minimized window's taskbar button shows its title, and below 641 px the short word
+   "Restore", never cut; its accessible name stays "Restore window: <title>". Logout stays on the row of the Sound
+   button; with the three organizer links, a minimized window's button takes a line of its own (three rows). */
+header nav .task-short { display: none; }
+header nav .task-min span { font-size: inherit; } /* not the 0.85rem of the signed-in name span */
+@media (max-width: 640px) {
+  header nav .task-title { display: none; }
+  header nav .task-short { display: inline; }
+  header nav a { padding: 0.2rem 0.45rem; }
+  /* the button keeps its whole label; with three organizer links it moves to its own line instead of being cut */
+  header nav { flex-wrap: wrap; }
+  header nav .task-min { flex: none; padding: 0.25rem 0.45rem; font-size: 0.8rem; }
+  /* second row: the signed-in name takes the space left and ends with an ellipsis, so Logout never needs a third row */
+  header > span:first-of-type { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* D-41 follow-up (#270, AC-149): a date in a list table stays on one line; a table that is then wider than its
+   window scrolls inside it (table-scroll). My events sizes its columns from their content again, so its dates fit
+   their cells; a long title without spaces still breaks anywhere (TEST-65), and the actions still wrap. */
+main td.date { white-space: nowrap; }
+.events-table table { table-layout: auto; }
+.events-table td:first-child { overflow-wrap: anywhere; }
+
+/* D-41 follow-up (#276, AC-150): My events actions read the same in every row: the links on one line, the buttons on the
+   line below. The links never wrap, so the cell takes its width from them (the table still fits at 1280 px); the
+   buttons fit that width, and "Confirm cancel" wraps to its own line instead of widening the table. */
+.events-table td.actions .act-links { display: flex; flex-wrap: nowrap; gap: 0.2rem 0.65rem; }
+.events-table td.actions .act-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; margin-top: 0.45rem; }
+.events-table td.actions .act-buttons button { margin: 0; }

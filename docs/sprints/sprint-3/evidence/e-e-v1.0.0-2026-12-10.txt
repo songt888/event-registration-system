@@ -1,0 +1,56 @@
+E-E checks on production for v1.0.0 (S3-09 #250). Script: deploy/e_e_final.py at tag v1.0.0 (160d9a3). Service: https://s47a6b53b-4d7hbszvwq-as.a.run.app.
+The demo password was typed by A at a hidden prompt and is not in this file. Times are UTC+7.
+
+### 15:40, revision s47a6b53b-00010-zxb: python3 deploy/e_e_final.py https://s47a6b53b-4d7hbszvwq-as.a.run.app run
+== E-E-0 smoke ==
+  PASS: /api/health is 200 ok
+  PASS: /api/me without a session is 401
+== E-E-1 critical journey: create, publish, register, My registrations, roster (F-02 to F-06) ==
+  PASS: organizer creates a DRAFT with 201
+  PASS: organizer publishes it with 200
+  PASS: participant sees it in Events with remainingPlaces 2
+  PASS: participant3 registers with 201
+  PASS: the registration is in My registrations
+  PASS: the owner's roster lists participant3
+== E-E-2 rule rejections: full event (BR-02), repeat check-in (BR-08) ==
+  PASS: participant4 takes the last place with 201
+  PASS: participant2 gets 409 EVENT_FULL
+  PASS: owner checks participant3 in with 201 (window opens 60 min before the start, D-36)
+  PASS: a repeat check-in gets 409 ALREADY_CHECKED_IN
+== E-E-3 attendance report and organizer summary agree (F-11, F-12, D-37) ==
+  PASS: attendance counts are {'registered': 2, 'checkedIn': 1, 'notYetCheckedIn': 1, 'noShow': 0, 'cancelled': 0}
+  PASS: the summary row has the same counts and remainingPlaces 0
+== E-E-4 backend protection from the session (NFR-01, NFR-03) ==
+  PASS: participant on the attendance report gets 403
+  PASS: another organizer on this attendance report gets 403
+  PASS: participant on the organizer summary gets 403
+  PASS: no session on the organizer summary gets 401
+== E-E-5 login limit on a synthetic address that has no account (F-13, D-38) ==
+  PASS: 10 wrong attempts each get 401
+  PASS: the 11th gets 429 TOO_MANY_ATTEMPTS
+== E-E-6 no private fields in the responses checked ==
+  PASS: no passwordHash, checkedInById or tokenHash in the attendance body
+
+Keep for `verify` and `cleanup`: event "E-E final 20261210-154032" id e673daf2-fe18-42f5-b307-09038397a86a, participant3 checkedInAt 2026-12-10T08:40:36.703Z
+
+== Summary: 21 passed, 0 failed ==
+
+### after the redeploy (run 48506991157, revision s47a6b53b-00011-p9c): python3 deploy/e_e_final.py https://s47a6b53b-4d7hbszvwq-as.a.run.app verify e673daf2-fe18-42f5-b307-09038397a86a
+== E-E-7 persistence after the redeploy (NFR-06): the stored check-in is read back ==
+  PASS: participant3 is still CHECKED_IN with a checkedInAt
+  checkedInAt read back: 2026-12-10T08:40:36.703Z  counts: {'registered': 2, 'checkedIn': 1, 'notYetCheckedIn': 1, 'noShow': 0, 'cancelled': 0}
+
+== Summary: 1 passed, 0 failed ==
+
+### 16:09, after a 20-minute idle wait from 15:44 (no request sent); the service had scaled to zero, Cloud Run log 16:09:08 "Starting new instance. Reason: AUTOSCALING", same revision: verify e673daf2-fe18-42f5-b307-09038397a86a
+== E-E-7 persistence after the redeploy (NFR-06): the stored check-in is read back ==
+  PASS: participant3 is still CHECKED_IN with a checkedInAt
+  checkedInAt read back: 2026-12-10T08:40:36.703Z  counts: {'registered': 2, 'checkedIn': 1, 'notYetCheckedIn': 1, 'noShow': 0, 'cancelled': 0}
+
+== Summary: 1 passed, 0 failed ==
+
+### cleanup e673daf2-fe18-42f5-b307-09038397a86a
+== cleanup: cancel the synthetic event so participant3 and participant4 hold no ACTIVE row (BR-10) ==
+  PASS: owner cancels the event with 200
+
+== Summary: 1 passed, 0 failed ==

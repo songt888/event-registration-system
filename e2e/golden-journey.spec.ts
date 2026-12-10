@@ -46,7 +46,8 @@ test('TEST-22 AC-22 organizer publishes, participant registers and sees it, owne
 
   await org.reload();
   await org.getByRole('row').filter({ hasText: title }).getByRole('link', { name: 'Registrations' }).click();
-  await expect(org.getByRole('heading', { name: `${title}: 1 registrations` })).toBeVisible();
+  // AC-145 (D-41, G4): one registration is singular; this line read "1 registrations" before v1.0.1.
+  await expect(org.getByRole('heading', { name: `${title}: 1 registration` })).toBeVisible();
   await expect(org.getByRole('row').filter({ hasText: 'participant1@example.com' })).toContainText('Participant One');
 });
 
