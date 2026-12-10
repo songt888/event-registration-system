@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
-import { api, ApiError } from './api';
+import { api, ApiError, dateTime } from './api';
 
 type Participant = { name: string; email: string };
 type Report = {
@@ -11,7 +11,7 @@ type Report = {
   cancelled: { registrationId: string; participant: Participant; cancelledAt: string; checkedInAt: string | null }[];
 };
 
-const time = (iso: string) => new Date(iso).toLocaleString();
+const time = dateTime;
 
 // F-11: shows the counts and lists exactly as the API returns them.
 export function AttendancePage() {
@@ -45,6 +45,7 @@ export function AttendancePage() {
         <p>No registrations yet.</p>
       ) : (
         <>
+          <div className="table-scroll">
           <table>
             <caption>Attendees</caption>
             <thead>
@@ -66,6 +67,8 @@ export function AttendancePage() {
               ))}
             </tbody>
           </table>
+          </div>
+          <div className="table-scroll">
           <table>
             <caption>Cancelled registrations</caption>
             <thead>
@@ -81,12 +84,13 @@ export function AttendancePage() {
                 <tr key={c.registrationId}>
                   <td>{c.participant.name}</td>
                   <td>{c.participant.email}</td>
-                  <td>{time(c.cancelledAt)}</td>
-                  <td>{c.checkedInAt && time(c.checkedInAt)}</td>
+                  <td className="date">{time(c.cancelledAt)}</td>
+                  <td className="date">{c.checkedInAt && time(c.checkedInAt)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          </div>
         </>
       )}
     </main>

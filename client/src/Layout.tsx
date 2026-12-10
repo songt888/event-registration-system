@@ -6,6 +6,10 @@ import { play, setSound, soundOn } from './sound';
 
 type WinState = 'normal' | 'max' | 'min' | 'closed';
 
+// D-41 (AC-143): pages whose list table needs more room than 52rem open in a wider window from the first frame.
+const wideWindow = (path: string) =>
+  path === '/my/registrations' || path === '/organizer/events' || path === '/organizer/summary' || /^\/organizer\/events\/[^/]+\/(registrations|attendance)$/.test(path);
+
 // Signed-in shell: header with name, role, role-based links and logout. Hiding links is convenience only;
 // the API guards decide access (F-01 section 5).
 export function Layout() {
@@ -108,7 +112,7 @@ export function Layout() {
         </button>
         {logoutError && <p role="alert">{logoutError}</p>}
       </header>
-      <div ref={wmRef} className={`wm wm-${win}`}>
+      <div ref={wmRef} className={`wm wm-${win}${wideWindow(location.pathname) ? ' wm-wide' : ''}`}>
         <div className="win-ctrl">
           <button type="button" className="dot dot-close" data-sound="close" aria-label="Close window" onClick={() => windowAction('closed', 'close')} />
           <button type="button" className="dot dot-min" data-sound="minimize" aria-label="Minimize window" onClick={() => windowAction('min', 'minimize')} />

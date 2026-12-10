@@ -650,3 +650,21 @@ td:nth-child(3) { max-width: 12rem; }
 /* F-09 (#204, AC-89): the My events table gains a Registration deadline column. Fixed layout keeps the
    seven columns inside the L6-13 width budget (TEST-65): cells wrap and the actions never leave the viewport. */
 .events-table table { table-layout: fixed; }
+
+/* D-41 (#252, AC-143, G1 and G2): organizer list tables fit their window at 1280 px.
+   The list-table pages open in a wider window, at most 76rem (Layout adds .wm-wide by route, so it is wide from the
+   first frame; maximize still wins because .wm-max is not .wm-normal);
+   below that width the table-scroll box scrolls the table inside the window, so the page never scrolls sideways.
+   Headers and date cells wrap only between words. My events gets column widths and an action cell that wraps. */
+.wm-normal.wm-wide { max-width: min(76rem, calc(100vw - 1.2rem)); }
+main th, main td.date { overflow-wrap: normal; }
+main th.one-line { white-space: nowrap; } /* "No-show" would otherwise break after its hyphen */
+.events-table table { min-width: 56rem; }
+.events-table col.c-title { width: 18%; }
+.events-table col.c-date { width: 12%; }
+.events-table col.c-place { width: 11%; }
+.events-table col.c-left { width: 8%; }
+.events-table col.c-status { width: 12%; }
+.events-table col.c-actions { width: 27%; }
+.events-table td.actions { white-space: normal; }
+.events-table td.actions button { margin: 0.2rem 0.5rem 0.2rem 0; }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { api, ApiError } from './api';
+import { api, ApiError, dateTime } from './api';
 import type { EventPayload } from './MyEventsPage';
 
 type Row = { id: string; status: string; createdAt: string; checkedInAt: string | null; participant: { name: string; email: string } };
@@ -60,6 +60,7 @@ export function EventRegistrationsPage() {
       {rows.length === 0 ? (
         <p>No registrations yet.</p>
       ) : (
+        <div className="table-scroll">
         <table>
           <thead>
             <tr>
@@ -76,10 +77,10 @@ export function EventRegistrationsPage() {
                 <td>{r.participant.name}</td>
                 <td>{r.participant.email}</td>
                 <td><span className={`led led-${r.status.toLowerCase()}`}>{r.status}</span></td>
-                <td>{new Date(r.createdAt).toLocaleString()}</td>
+                <td className="date">{dateTime(r.createdAt)}</td>
                 <td>
                   {r.checkedInAt ? (
-                    <>Checked in {new Date(r.checkedInAt).toLocaleString()}</>
+                    <>Checked in {dateTime(r.checkedInAt)}</>
                   ) : (
                     r.status === 'ACTIVE' && (
                       <button type="button" disabled={pending === r.id} onClick={() => void checkIn(r.id)}>
@@ -92,6 +93,7 @@ export function EventRegistrationsPage() {
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </main>
   );
