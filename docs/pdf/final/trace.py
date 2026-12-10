@@ -90,7 +90,7 @@ def row_result(test_ids, found, manual):
     runs = [s for _, _, s in {r for n in test_ids for r in found.get(n, [])}] + [manual[n] for n in test_ids if n in manual]
     missing = [n for n in test_ids if n not in found and n not in manual]
     if not test_ids:
-        return "MANUAL: see Part D"
+        return "INCOMPLETE: no TEST ID"
     if "FAIL" in runs:
         return f"FAIL ({runs.count('FAIL')} of {len(runs)})"
     if missing:
@@ -105,13 +105,21 @@ def matrix(rows, found, manual, version):
     cell = lambda s: s.replace("|", "\\|")
     for req, feature, sprint, ac_text, test_text in rows:
         test_ids = ids(test_text, TEST_RE)
+        if "Matching numbered tests" in test_text:  # the row names its tests through its AC IDs (NFR-07, review on #256)
+            test_ids |= ids(ac_text, AC_RE)
+        if req.startswith("NFR-06"):  # TEST-125 verifies NFR-06 (F-11 contract, Part C.3), the row text predates it
+            test_ids.add(125)
         files = sorted({f for n in test_ids for f, _, _ in found.get(n, [])})
         by_hand = sorted(test_ids & set(manual))
         method = "; ".join(filter(None, [ranges(test_ids, "TEST"), ", ".join(f"`{f}`" for f in files),
                                          "by hand: " + ranges(by_hand, "TEST") if by_hand else ""]))
         ac = ranges(ids(ac_text, AC_RE), "AC") or ac_text
+        result = row_result(test_ids, found, manual)
+        key = req.split()[0]
+        if not test_ids and key in manual:  # a requirement checked by hand, e.g. --manual NFR-08=PASS
+            result, method = manual[key], "by hand: see Part D"
         lines.append(f"| {cell(req)} | {cell(feature)} | {cell(sprint)} | {cell(ac)} | {cell(method or test_text)} | "
-                     f"{row_result(test_ids, found, manual)}, `{version}` |")
+                     f"{result}, `{version}` |")
     return "\n".join(lines)
 
 
@@ -133,7 +141,14 @@ def self_test():
     assert row_result({1, 4}, found, {}) == "INCOMPLETE: no run for TEST-04"
     assert row_result({1, 4}, found, {4: "PASS"}) == "PASS (2 tests)"
     assert row_result({5, 6}, by_test_id([("c.test.ts", "TEST-05 TEST-06 both", "PASS")]), {}) == "PASS (1 tests)"
-    assert row_result(set(), found, {}) == "MANUAL: see Part D"
+    assert row_result(set(), found, {}) == "INCOMPLETE: no TEST ID"
+    rows = [["NFR-07 Errors", "F-01", "S1", "AC-02 (samples)", "Matching numbered tests; TEST-03"],
+            ["NFR-06 Restart", "F-11", "S1", "none", "Planned restart check"],
+            ["NFR-08 README", "F-00", "S1", "none", "Planned count"]]
+    out = matrix(rows, by_test_id([("a.test.ts", "TEST-02 x", "FAIL"), ("a.test.ts", "TEST-03 y", "PASS")]), {"NFR-08": "PASS"}, "v").splitlines()
+    assert "FAIL (1 of 2)" in out[2], out[2]
+    assert "INCOMPLETE: no run for TEST-125" in out[3], out[3]
+    assert "| by hand: see Part D | PASS, `v` |" in out[4], out[4]
     md = f"x\n\n[v1.0.0]: regenerate the matrix from y.\n\n{HEADER}\n|---|\n| old |\n\n## C.3"
     assert replace_table(md, "NEW") == "x\n\nNEW\n\n## C.3"
     print("self-test ok")
@@ -144,7 +159,7 @@ def main():
     p.add_argument("--vitest")
     p.add_argument("--playwright")
     p.add_argument("--version")
-    p.add_argument("--manual", action="append", default=[], help="TEST-NN=PASS|FAIL for a check run by hand (Part D evidence)")
+    p.add_argument("--manual", action="append", default=[], help="TEST-NN=PASS|FAIL, or NFR-NN=PASS|FAIL for a row with no TEST ID, for a check run by hand (Part D evidence)")
     p.add_argument("--traceability", default="docs/traceability.md")
     p.add_argument("--write")
     p.add_argument("--self-test", action="store_true")
@@ -154,7 +169,7 @@ def main():
     if not (a.vitest and a.playwright and a.version):
         p.error("--vitest, --playwright and --version are required")
     found = by_test_id(list(vitest_results(a.vitest)) + list(playwright_results(a.playwright)))
-    manual = {int(k.split("-")[1]): v for k, v in (m.split("=") for m in a.manual)}
+    manual = {int(k[5:]) if k.startswith("TEST-") else k: v for k, v in (m.split("=") for m in a.manual)}
     table = matrix(requirement_rows(a.traceability), found, manual, a.version)
     if a.write:
         md = open(a.write, encoding="utf-8").read()
