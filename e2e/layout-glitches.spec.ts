@@ -52,16 +52,27 @@ test('TEST-146 AC-146 from 641 to 767 px the taskbar keeps Logout on the Events 
   }
 });
 
-test('TEST-147 AC-147 at 320 px the minimized window button shows a label that is not cut (L6-O2)', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 568 });
-  await signIn(page, 'participant4@example.com');
-  await page.getByRole('link', { name: 'My registrations' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'My registrations' })).toBeVisible();
-  await page.getByRole('button', { name: 'Minimize window' }).click();
-  const restore = page.getByRole('button', { name: 'Restore window: My registrations' });
-  await expect(restore).toBeVisible();
-  const cut = await restore.evaluate((el) => el.scrollWidth > el.clientWidth + 0.5);
-  expect(cut, 'the Restore button label is cut').toBe(false);
-  const box = (await restore.boundingBox())!;
-  expect(box.x + box.width, 'Restore button ends past the 320 px screen').toBeLessThanOrEqual(320);
+test('TEST-147 AC-147 at 320 px the minimized window button shows a label that is not cut, for both roles (L6-O2)', async ({ browser }) => {
+  for (const [email, link, heading] of [
+    ['participant4@example.com', 'My registrations', 'My registrations'],
+    ['organizer1@example.com', 'Summary', 'Summary'],
+  ] as const) {
+    const page = await (await browser.newContext({ viewport: { width: 320, height: 568 } })).newPage();
+    await signIn(page, email);
+    await page.getByRole('link', { name: link, exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+    await page.getByRole('button', { name: 'Minimize window' }).click();
+    const restore = page.getByRole('button', { name: `Restore window: ${heading}` });
+    await expect(restore).toBeVisible();
+    const who = email.split('@')[0];
+    const cut = await restore.evaluate((el) => el.scrollWidth > el.clientWidth + 0.5);
+    expect.soft(cut, `${who}: the Restore button label is cut`).toBe(false);
+    const box = (await restore.boundingBox())!;
+    expect.soft(box.x + box.width, `${who}: Restore button ends past the 320 px screen`).toBeLessThanOrEqual(320);
+    // The taskbar has two rows at most: Logout sits on the row of Sound on, not on a third row.
+    const logout = (await page.locator('header').getByRole('button', { name: 'Logout' }).boundingBox())!;
+    const sound = (await page.locator('header').getByRole('button', { name: /^Sound/ }).boundingBox())!;
+    expect.soft(Math.abs(logout.y - sound.y), `${who}: Logout row vs Sound row`).toBeLessThanOrEqual(8);
+    await page.context().close();
+  }
 });
