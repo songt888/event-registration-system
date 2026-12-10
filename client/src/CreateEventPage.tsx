@@ -35,8 +35,12 @@ export function CreateEventPage() {
 
   useEffect(() => {
     if (!id) return;
+    // AC-148 (D-41): an answer that arrives after this effect was cleaned up (StrictMode's second run, or another
+    // event opened) is ignored, so it never overwrites what the owner has typed.
+    let current = true;
     api<EventPayload>(`/events/${id}`).then(
       (e) => {
+        if (!current) return;
         const loaded = {
           ...e,
           startsAt: toLocalInput(e.startsAt),
@@ -47,8 +51,13 @@ export function CreateEventPage() {
         setInitial(loaded);
         setForm(loaded);
       },
-      (err: ApiError) => setError(err.message),
+      (err: ApiError) => {
+        if (current) setError(err.message);
+      },
     );
+    return () => {
+      current = false;
+    };
   }, [id]);
 
   async function onSubmit(e: FormEvent) {

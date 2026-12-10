@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { api, ApiError } from './api';
+import { api, ApiError, dateTime } from './api';
 
 export type EventPayload = {
   id: string;
@@ -79,6 +79,16 @@ export function MyEventsPage() {
       ) : (
         <div className="table-scroll events-table">
           <table>
+            {/* D-41 (AC-143): set widths so the action cell has room for its buttons. */}
+            <colgroup>
+              <col className="c-title" />
+              <col className="c-date" />
+              <col className="c-date" />
+              <col className="c-place" />
+              <col className="c-left" />
+              <col className="c-status" />
+              <col className="c-actions" />
+            </colgroup>
             <thead>
               <tr>
                 <th>Title</th>
@@ -97,8 +107,8 @@ export function MyEventsPage() {
                   <td>
                     <Link to={`/events/${e.id}`}>{e.title}</Link>
                   </td>
-                  <td>{new Date(e.startsAt).toLocaleString()}</td>
-                  <td>{e.registrationDeadline ? new Date(e.registrationDeadline).toLocaleString() : ''}</td>
+                  <td className="date">{dateTime(e.startsAt)}</td>
+                  <td className="date">{e.registrationDeadline ? dateTime(e.registrationDeadline) : ''}</td>
                   <td>{e.location}</td>
                   <td>
                     {e.remainingPlaces} of {e.capacity}

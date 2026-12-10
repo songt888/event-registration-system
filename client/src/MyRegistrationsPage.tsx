@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { api, ApiError } from './api';
+import { api, ApiError, dateTime } from './api';
 
 type MyRegistration = {
   id: string;
@@ -67,7 +67,7 @@ export function MyRegistrationsPage() {
                   <td>
                     <Link to={`/events/${r.event.id}`}>{r.event.title}</Link>
                   </td>
-                  <td>{new Date(r.event.startsAt).toLocaleString()}</td>
+                  <td className="date">{dateTime(r.event.startsAt)}</td>
                   <td>{r.event.location}</td>
                   <td><span className={`led led-${r.status.toLowerCase()}`}>{r.status}</span></td>
                   <td>

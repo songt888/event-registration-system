@@ -95,6 +95,11 @@ No other endpoint changes.
 - **AC-139** A successful login before the lock resets that email's count (9 failures, success, then 10 failures each return 401; only the next attempt gets 429); another email's attempts are never affected by the lock.
 - **AC-140** The committed measurement run on 1,000 seeded events (20 warm-up, 200 measured requests at concurrency 10) records p95 < 500 ms with the script output in the evidence.
 - **AC-141** The NFR-09 checklist over the new screens (My events controls, Event registrations Check-in column, Attendance, Summary) records loading, empty and error behavior per screen, and every gap found is either fixed or recorded as a limitation.
+- **AC-143** (D-41, v1.0.1) At 1280 px each organizer list table (My events, Summary, Attendance, Event registrations) ends inside its window, every link and button in a My events action cell lies inside that cell, and no word of a column header or of a date cell is split over two lines.
+- **AC-144** (D-41, G3) On Attendance, an event with attendees but no cancelled registration shows "No cancelled registrations." in place of an empty Cancelled registrations table.
+- **AC-145** (D-41, G4) The Event registrations heading reads "<title>: 1 registration" for one registration and "<title>: N registrations" otherwise.
+- **AC-146** (D-41, L6-O1) From 641 to 767 px wide the taskbar is one row for both roles: Logout is on the same row as Events.
+- **AC-147** (D-41, L6-O2) At 320 px, for both roles, the minimized window's taskbar button shows its whole visible label (not cut with an ellipsis) inside the screen, its accessible name stays "Restore window: <title>", and Logout stays on the row of the Sound button (no third taskbar row).
 
 ## 11. Software test specification (STS)
 
@@ -107,6 +112,11 @@ API tests use Vitest and Supertest with `DATABASE_URL_TEST`; time is injected th
 | TEST-139 | AC-139 | API + DB | 9 failures, a successful login, then 10 failures, then one more | the 10 failures after the reset: 401; the next attempt: 429; the second email's attempts run normally throughout |
 | TEST-140 | AC-140 | Measurement script | `npm run bench` on a disposable database with 1,000 seeded events | recorded output with p95 < 500 ms; non-zero exit if the rule fails (added in the green commit; a procedure, not red — it measures, it does not gate behavior) |
 | TEST-141 | AC-141 | Manual QA | the checklist of section 2.4 over the new screens | recorded per-screen results; gaps fixed or recorded as limitations (manual, like the Sprint 1 NFR-09 run) |
+| TEST-143 | AC-143 | E2E (Playwright) | organizer1 (seeded events) at 1280 x 800 px: My events, Summary, then Attendance and Event registrations of the first My events row | every table's right edge at or left of its window's; every action inside its cell; no header or date word on two lines. Red on `v1.0.0` code: My events splits "Registration" and the dates |
+| TEST-144 | AC-144 | E2E (Playwright) | organizer2 creates and publishes an event 13 days ahead; participant3 registers | Attendance shows "No cancelled registrations." and no Cancelled registrations table |
+| TEST-145 | AC-145 | E2E (Playwright) | the TEST-144 event with one registration | Event registrations heading is "<title>: 1 registration" |
+| TEST-146 | AC-146 | E2E (Playwright) | organizer1 and participant1 at 660, 700 and 735 px | Logout's row equals Events' row |
+| TEST-147 | AC-147 | E2E (Playwright) | at 320 px participant4 minimizes My registrations and organizer1 minimizes Summary | the Restore button's label is not cut and ends inside the screen; Logout's row equals Sound's row; the TEST-67 checks still pass |
 
 Red: TEST-137, TEST-138's during-lock cases and TEST-139 are committed alone on the F-13 red branch and run before the implementation: the login route currently has no limit, so the 429 assertions fail against 401/200, never on a compile, import or fixture error. TEST-140 and TEST-141 are procedures added with the implementation, disclosed here.
 
@@ -127,3 +137,4 @@ Red: TEST-137, TEST-138's during-lock cases and TEST-139 are committed alone on 
 | 1.1 | 2026-11-28 | B's review: the lock starts after 10 failures (the 10th failure itself is a 401; the 11th attempt is the first 429), per D-38's wording; TEST-139 is red like TEST-137 (its 429 assertion fails before the implementation); system SDS 2.4 and the FR-01 traceability row added | A (songt888) | B (stickkersz) on #234 |
 | 1.2 | 2026-12-08 | S3-06 (#247), before the red commit: a failed login below the limit returns 401 `INVALID_CREDENTIALS` as F-01 does (TEST-02), not `UNAUTHENTICATED`; sections 4 and 10 corrected to match section 7 ("unchanged 200/401/400 behavior") | A (songt888) | B (stickkersz) on the red PR |
 | 1.3 | 2026-12-10 | B's review of #253: the counter is keyed by the lower-cased email (sections 2.1 and 3), as the F-01 lookup; the 429 message confirmed and no longer pending (section 6) | A (songt888) | B (stickkersz) on #253 |
+| 1.3 | 2026-12-10 | After the `v1.0.0` release, before the red commit (D-41, #268): AC-143 and TEST-143 make G1 and G2 of the TEST-141 checklist an automated check; AC-144 to AC-147 and TEST-144 to TEST-147 do the same for G3, G4, L6-O1 and L6-O2 (A agreed on #252); fixed in `v1.0.1` | B (stickkersz) | A (songt888) |
