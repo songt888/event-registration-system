@@ -100,6 +100,7 @@ No other endpoint changes.
 - **AC-145** (D-41, G4) The Event registrations heading reads "<title>: 1 registration" for one registration and "<title>: N registrations" otherwise.
 - **AC-146** (D-41, L6-O1) From 641 to 767 px wide the taskbar is one row for both roles: Logout is on the same row as Events.
 - **AC-147** (D-41, L6-O2) At 320 px, for both roles, the minimized window's taskbar button shows its whole visible label (not cut with an ellipsis) inside the screen, its accessible name stays "Restore window: <title>", and Logout stays on the row of the Sound button (no third taskbar row).
+- **AC-149** (D-41, #270) At 700, 1024 and 1280 px every date in an organizer list table (My events, Summary) stays on one line and inside its cell; a table wider than its window scrolls inside it, and the page does not scroll sideways.
 
 ## 11. Software test specification (STS)
 
@@ -117,6 +118,7 @@ API tests use Vitest and Supertest with `DATABASE_URL_TEST`; time is injected th
 | TEST-145 | AC-145 | E2E (Playwright) | the TEST-144 event with one registration | Event registrations heading is "<title>: 1 registration" |
 | TEST-146 | AC-146 | E2E (Playwright) | organizer1 and participant1 at 660, 700 and 735 px | Logout's row equals Events' row |
 | TEST-147 | AC-147 | E2E (Playwright) | at 320 px participant4 minimizes My registrations and organizer1 minimizes Summary | the Restore button's label is not cut and ends inside the screen; Logout's row equals Sound's row; the TEST-67 checks still pass |
+| TEST-149 | AC-149 | E2E (Playwright) | organizer1 at 700, 1024 and 1280 px: My events and Summary | each date cell's text is on one line and inside its cell; the page has no sideways scroll. Red on the #269 code: at 700 px Summary dates wrap over four lines |
 
 Red: TEST-137, TEST-138's during-lock cases and TEST-139 are committed alone on the F-13 red branch and run before the implementation: the login route currently has no limit, so the 429 assertions fail against 401/200, never on a compile, import or fixture error. TEST-140 and TEST-141 are procedures added with the implementation, disclosed here.
 
@@ -137,4 +139,5 @@ Red: TEST-137, TEST-138's during-lock cases and TEST-139 are committed alone on 
 | 1.1 | 2026-11-28 | B's review: the lock starts after 10 failures (the 10th failure itself is a 401; the 11th attempt is the first 429), per D-38's wording; TEST-139 is red like TEST-137 (its 429 assertion fails before the implementation); system SDS 2.4 and the FR-01 traceability row added | A (songt888) | B (stickkersz) on #234 |
 | 1.2 | 2026-12-08 | S3-06 (#247), before the red commit: a failed login below the limit returns 401 `INVALID_CREDENTIALS` as F-01 does (TEST-02), not `UNAUTHENTICATED`; sections 4 and 10 corrected to match section 7 ("unchanged 200/401/400 behavior") | A (songt888) | B (stickkersz) on the red PR |
 | 1.3 | 2026-12-10 | B's review of #253: the counter is keyed by the lower-cased email (sections 2.1 and 3), as the F-01 lookup; the 429 message confirmed and no longer pending (section 6) | A (songt888) | B (stickkersz) on #253 |
-| 1.3 | 2026-12-10 | After the `v1.0.0` release, before the red commit (D-41, #268): AC-143 and TEST-143 make G1 and G2 of the TEST-141 checklist an automated check; AC-144 to AC-147 and TEST-144 to TEST-147 do the same for G3, G4, L6-O1 and L6-O2 (A agreed on #252); fixed in `v1.0.1` | B (stickkersz) | A (songt888) |
+| 1.4 | 2026-12-10 | After the `v1.0.0` release, before the red commit (D-41, #268): AC-143 and TEST-143 make G1 and G2 of the TEST-141 checklist an automated check; AC-144 to AC-147 and TEST-144 to TEST-147 do the same for G3, G4, L6-O1 and L6-O2 (A agreed on #252); fixed in `v1.0.1` | B (stickkersz) | A (songt888) |
+| 1.5 | 2026-12-10 | Follow-up to #269 (A's review nit, #270): AC-149 and TEST-149, dates in list tables stay on one line; the #269 row is renumbered 1.4 (it had reused 1.3) | B (stickkersz) | A (songt888) |

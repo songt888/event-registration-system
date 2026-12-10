@@ -46,27 +46,27 @@ export function AttendancePage() {
       ) : (
         <>
           <div className="table-scroll">
-          <table>
-            <caption>Attendees</caption>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Attendance</th>
-              </tr>
-            </thead>
-            <tbody>
-              {attendees.map((a) => (
-                <tr key={a.registrationId}>
-                  <td>{a.participant.name}</td>
-                  <td>{a.participant.email}</td>
-                  <td>
-                    {a.attendance === 'CHECKED_IN' ? `Checked in ${time(a.checkedInAt!)}` : a.attendance === 'NO_SHOW' ? 'No-show' : 'Not yet checked in'}
-                  </td>
+            <table>
+              <caption>Attendees</caption>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Attendance</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {attendees.map((a) => (
+                  <tr key={a.registrationId}>
+                    <td>{a.participant.name}</td>
+                    <td>{a.participant.email}</td>
+                    <td>
+                      {a.attendance === 'CHECKED_IN' ? `Checked in ${time(a.checkedInAt!)}` : a.attendance === 'NO_SHOW' ? 'No-show' : 'Not yet checked in'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
           {/* D-41 (AC-144, G3): no empty table when nothing was cancelled */}
           {cancelled.length === 0 ? (

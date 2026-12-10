@@ -79,16 +79,6 @@ export function MyEventsPage() {
       ) : (
         <div className="table-scroll events-table">
           <table>
-            {/* D-41 (AC-143): set widths so the action cell has room for its buttons. */}
-            <colgroup>
-              <col className="c-title" />
-              <col className="c-date" />
-              <col className="c-date" />
-              <col className="c-place" />
-              <col className="c-left" />
-              <col className="c-status" />
-              <col className="c-actions" />
-            </colgroup>
             <thead>
               <tr>
                 <th>Title</th>
