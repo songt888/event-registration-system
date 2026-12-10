@@ -1,4 +1,4 @@
-<!-- Final Delivery PDF, Part B (S3-11 #252). Author: B (Nattakit Prasertsak). Checker: A. Draft: values marked [v1.0.0] come from the final release (S3-09 #250); [check] values are confirmed before the build. Times are UTC+7. -->
+<!-- Final Delivery PDF, Part B (S3-11 #252). Author: B (Nattakit Prasertsak). Checker: A. Release values come from the release records of v1.0.0 (S3-09 #250) and v1.0.1 (S3-13 #271, PR #278); [check] values are confirmed before the build. Times are UTC+7. -->
 
 # Part B: Engineering process and team evidence
 
@@ -10,7 +10,7 @@ Part B shows the engineering chain that produced the product over all three spri
 |---|---|---|
 | Contract first | Feature SDS, AC and STS are merged before any test is written; a wrong contract is fixed in its own `docs:` PR | Appendices C6 to C17, version history in each contract |
 | One Issue per change | Every PR links an Issue with its FR/BR/F/AC IDs; the Kanban board moves Backlog to Done | Issues #7, #246 below |
-| Bounded branches | `feature/`, `fix/`, `docs/` branches named after the Issue, cut from the sprint or lab staging branch | B.3 |
+| Bounded branches | `feature/`, `fix/`, `docs/` branches named after the Issue, cut from the sprint or lab staging branch. One exception: `fix/s3-g1-g2-tables` (#269) is named after the glitch IDs instead of its Issue #268 (`fix/s3-68-...`); A noted it in the review, and it was kept rather than renamed under an open PR | B.3 |
 | TDD | A red commit that fails on the missing behavior (never a compile or fixture error), then green, both runs recorded | B.3, `docs/evidence/tdd/` |
 | Review | The other student reviews with a specific check; authors never approve their own PR. Since #230 the reviewer merges | B.3 |
 | Staging, release, tag | `sprint-N-staging` or `labN-staging`, then a reviewed release PR into `main`, then an immutable tag; earlier tags never move | B.2 |
@@ -29,8 +29,9 @@ Every release is a reviewed PR from a staging branch into `main`, tagged on the 
 | `v0.3.0-sprint2` | `7e34f1b` | #235 (2026-11-28 15:15) | Sprint 2: F-07 cancel, F-08 manage event, F-09 deadline | `s47a6b53b-00008-qrx` |
 | `v0.4.0-rc1` | `d2b5087` | #243 (2026-11-28 17:47) | D2 candidate: F-10 check-in | `s47a6b53b-00009-txn` |
 | `v1.0.0` | `160d9a3` | #262 (2026-12-10 13:30) | Final: F-11 attendance, F-12 summary, F-13 hardening | `s47a6b53b-00010-zxb`, then `s47a6b53b-00011-p9c` after the durability redeploy |
+| `v1.0.1` | `e278889` | #275 (2026-12-10 21:26) | Submitted release: change requests D-40 (started events show `Expired`) and D-41 (layout glitches G1 to G4, L6-O1, L6-O2, dates on one line, My events actions, Edit form load race) | `s47a6b53b-00012-ztd`, then `s47a6b53b-00013-wjh` after the durability redeploy |
 
-Merged PRs by base branch (from `gh pr list --state merged` on 2026-12-10, 11:00 UTC+7, 135 in total): sprint 1: 36, sprint 2: 12 plus 5 into feature branches, sprint 3: 11 plus 3 into feature branches, lab 5: 18, lab 6: 31, lab 7: 11, releases into `main`: 8.
+Merged PRs by base branch (from `gh pr list --state merged` on 2026-12-10, 11:00 UTC+7, 135 in total): sprint 1: 36, sprint 2: 12 plus 5 into feature branches, sprint 3: 11 plus 3 into feature branches, lab 5: 18, lab 6: 31, lab 7: 11, releases into `main`: 8. Merged after that count, on 2026-12-10: the release PRs #262 and #275, and #264, #265, #267, #269, #272, #273, #274 and #277 into `sprint-3-staging`.
 
 ## B.3 Two Issue and PR chains from different sprints
 
@@ -60,6 +61,20 @@ FR-13, NFR-06; AC-120 to AC-127, D-37. B authored contract, red and green; A rev
 | Green | #257, `0d3d05e`, `72e18e7` | `feature/s3-11-attendance` into `sprint-3-staging` | B | Tested commit `0d3d05e`: `npm test` 164 passed (164), `npm run test:e2e` 30 passed, 0 failed, 0 skipped. Disclosed change: TEST-126 uses `participant4`, because `participant2` collided with TEST-119 through BR-10. A approved and merged `895c291`; Issue #246 closed | 2026-12-10 03:55 |
 | Release | #262, merge `160d9a3`, tag `v1.0.0` | `sprint-3-staging` into `main` | A | B checked the diff `main...sprint-3-staging` (63 files) against F-11 to F-13 at head `b81d1da`, after the sync PR #264, approved and merged by hand; CI `test-and-docker` and `e2e` green | 2026-12-10 13:30 |
 
+### Change requests after `v1.0.0` (release `v1.0.1`)
+
+Each change followed the same order as the chains above: Issue, contract commit, red commit run on the old code, green commit, review by the other student, merge into `sprint-3-staging`, then the release PR.
+
+| Issue / PR | Change | Contract, red, green | Author, reviewer |
+|---|---|---|---|
+| #266 / #267 | D-40: a started event shows `Expired` (AC-142, TEST-142) | `0466c21`, `798e6c2`, `0189ff3` | A, B |
+| #268 / #269 | D-41: G1 to G4, L6-O1, L6-O2 (AC-143 to AC-147) and the Edit form load race (AC-148) | `86b30c8`, `2834d06`, `6cbf6e4`; `3050a5c`, `7ee7967` and `672f131`, `8714a4f`; `6071030`, `ce28d8f`, `1ea79d8` | B, A |
+| #270 / #273 | A's review nits on #269: dates on one line (AC-149, TEST-149) | `e997b3a`, `6cd27b9`, `75ac84d` | B, A |
+| #276 / #277 | My events: links on one line, buttons below (AC-150, TEST-150) | `3a13bd8`, `b465909`, `a88018b` | B, A |
+| #271 / #275 | Release `v1.0.1`: A ran the entry checks on `af49d89` (build, 171 + 40 tests, bench); B checked the same head, approved and merged by hand; A tagged and deployed | merge `e278889`, tag `v1.0.1` | A, B |
+
+Disclosed in #269: the red commit `672f131` (TEST-147 for the organizer) was run on a working tree that already held the participant part of the fix; it still failed on the organizer case it was written for.
+
 ## B.4 Contributions
 
 | Area | A (Kirakit Kingkaew, songt888) | B (Nattakit Prasertsak, stickkersz) |
@@ -67,10 +82,10 @@ FR-13, NFR-06; AC-120 to AC-127, D-37. B authored contract, red and green; A rev
 | Sprint 1 | SRS #48, feature inventory #50, traceability #51, F-01 and F-02 contracts; foundation #58 to #60, F-01 #62, F-04 green, F-05 #66, E2E golden journey #70, D1 PDF #78 | System SDS and sprint plan #49, F-03, F-04, F-05/F-06 contracts; F-04 red, F-02 #63, F-03 #64, F-06 #67, QA runs #69 #72, shared UI style #76, release PR #79 |
 | Labs 5 to 7 | Cloud-ready app and demo seed #96, `deploy.sh` #100, cloud deploys and release PRs into `main`, UAT of team Est #130 | Dockerfile #97, CI #98, deploy workflow #104, retest of Est's fixes #192, CR-01 contract #185 and red/green #190, readiness and debt record #211 |
 | Sprint 2 | F-07 and F-09 contracts #221, schema #225, F-07 green #228, F-09 red #229 #230 and green #233 | F-08 contract #222, F-07 red #226, F-08 red #227 and green #231 |
-| Sprint 3 and final | F-12 and F-13 contracts #234, F-12 red #255 and green #259, F-13 login limit #253, `v1.0.0` release and deploy, PDF builder and Parts A, C, E #256 | F-10 and F-11 contracts #224, F-10 red #240 and green #242, F-11 red #254 and green #257, F-13 bench and NFR-09 checklist #258, Est UAT #251, Parts B, D |
+| Sprint 3 and final | F-12 and F-13 contracts #234, F-12 red #255 and green #259, F-13 login limit #253, `v1.0.0` and `v1.0.1` releases, deploys and records #265 #278, D-40 #267, PDF builder and Parts A, C, E #256 | F-10 and F-11 contracts #224, F-10 red #240 and green #242, F-11 red #254 and green #257, F-13 bench and NFR-09 checklist #258, D-41 layout fixes #269 #273 #277, final UAT cases #274, Est UAT #251, Parts B, D |
 | Reviews | Reviewed and merged B's PRs | Reviewed and merged A's PRs |
 | Merged PRs (author, on 2026-12-10, 11:00 UTC+7) | 81 | 54 |
 
 ## B.5 AI-use declaration
 
-Both students used AI coding assistants. B used Claude Code (Anthropic) to draft contracts, red tests, implementation, review notes, evidence scripts and Parts B and D. B also ran it as an autopilot under B's account and written rules (`docs/sprints/sprint-1/ai-use.md`): it posted first-pass reviews of A's PRs, including the changes request and the approval on #259 (each opens with "B's autopilot, for stickkersz"), and a watchdog session merged A's approved PRs into the staging branches only after its own full recheck passed (for example #260). A used Claude Code (Anthropic) to draft contracts, red tests, implementation, reviews, release checks, evidence scripts (`deploy/e_e_final.py`, `docs/pdf/final/trace.py`) and Parts A, C and E. A also used it to run `gh` commands on A's explicit instruction: pushing, opening PRs, posting review replies, closing Issues, moving Kanban cards and one merge (#254). In Sprint 1, A also used Codex for the SRS and early contracts (`docs/sprints/sprint-1/ai-use.md`). A posted every approval personally. Approvals and merges were the reviewing student's decision. Some were carried out by that student's AI session on their explicit instruction, or by B's autopilot under B's account and rules (named in the review text); no AI session merged into `main`. Every review checked the diff and the test run, the tests and counts in this PDF come from real runs, and both students can explain every change.
+Both students used AI coding assistants. B used Claude Code (Anthropic) to draft contracts, red tests, implementation, review notes, evidence scripts and Parts B and D. B also ran it as an autopilot under B's account and written rules (`docs/sprints/sprint-1/ai-use.md`): it posted first-pass reviews of A's PRs, including the changes request and the approval on #259 (each opens with "B's autopilot, for stickkersz"), and a watchdog session merged approved PRs into the staging branches only after its own full recheck passed (for example #260, #267, #272). Two of those were B's own PRs, merged by B's account after A's approval: the sync PR #264 and the UAT-cases PR #274 (docs only). That departs from the rule that the reviewer merges, and is disclosed here. A used Claude Code (Anthropic) to draft contracts, red tests, implementation, reviews, release checks, evidence scripts (`deploy/e_e_final.py`, `docs/pdf/final/trace.py`) and Parts A, C and E. A also used it to run `gh` commands on A's explicit instruction: pushing, opening PRs, posting review replies, closing Issues, moving Kanban cards and one merge (#254). In Sprint 1, A also used Codex for the SRS and early contracts (`docs/sprints/sprint-1/ai-use.md`). A posted every approval personally. Approvals and merges were the reviewing student's decision. Some were carried out by that student's AI session on their explicit instruction, or by B's autopilot under B's account and rules (named in the review text); no AI session merged into `main`. Every review checked the diff and the test run, the tests and counts in this PDF come from real runs, and both students can explain every change.
