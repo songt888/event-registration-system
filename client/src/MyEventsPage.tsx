@@ -105,11 +105,14 @@ export function MyEventsPage() {
                   </td>
                   <td><span className={`led led-${e.status.toLowerCase()}`}>{e.status}</span></td>
                   <td className="actions">
+                    <div className="act-links">
                     <Link to={`/organizer/events/${e.id}/registrations`}>Registrations</Link>{' '}
                     <Link to={`/organizer/events/${e.id}/attendance`}>Attendance</Link>{' '}
                     {(e.status === 'DRAFT' || e.status === 'PUBLISHED') && upcoming(e) && (
                       <Link to={`/organizer/events/${e.id}/edit`}>Edit</Link>
-                    )}{' '}
+                    )}
+                    </div>
+                    <div className="act-buttons">
                     {e.status === 'DRAFT' && (
                       <button onClick={() => act(e.id, 'publish')} disabled={publishing === e.id}>
                         {publishing === e.id ? 'Publishing...' : 'Publish'}
@@ -130,6 +133,7 @@ export function MyEventsPage() {
                         Confirm cancel
                       </button>
                     )}
+                    </div>
                   </td>
                 </tr>
               ))}

@@ -119,3 +119,35 @@ test('TEST-149 AC-149 at 700, 1024 and 1280 px a date in a list table stays on o
     }
   }
 });
+
+// AC-150 (#276): each My events row reads the same way: the links on one line, the buttons on one line below them.
+test('TEST-150 AC-150 at 1280 px each My events row shows its action links on one line and its buttons on one line below them', async ({ page }) => {
+  await signIn(page, 'organizer1@example.com');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/organizer/events');
+  await expect(page.locator('main tbody tr').first()).toBeVisible();
+  const rows = await page.evaluate(() =>
+    [...document.querySelectorAll('main tbody td.actions')].map((td) => {
+      const cell = td.getBoundingClientRect();
+      const box = (el: Element) => el.getBoundingClientRect();
+      const links = [...td.querySelectorAll('a')].map(box);
+      const buttons = [...td.querySelectorAll('button')].map(box);
+      const all = [...links, ...buttons];
+      const oneLine = (r: DOMRect[]) => r.every((x) => Math.abs(x.top + x.height / 2 - (r[0].top + r[0].height / 2)) <= 2);
+      return {
+        row: td.parentElement!.querySelector('td')!.textContent,
+        linksOneLine: oneLine(links),
+        buttonsOneLine: oneLine(buttons),
+        buttonsBelowLinks: Math.min(...buttons.map((b) => b.top)) >= Math.max(...links.map((l) => l.bottom)),
+        inside: all.every((r) => r.left >= cell.left - 0.5 && r.right <= cell.right + 0.5),
+      };
+    }));
+  expect(rows.length).toBeGreaterThan(1);
+  const bad = rows.filter((r) => !r.linksOneLine || !r.buttonsOneLine || !r.buttonsBelowLinks || !r.inside);
+  expect(bad, 'rows whose action cell is not links then buttons').toEqual([]);
+  const scroll = await page.evaluate(() => {
+    const s = document.querySelector('.table-scroll')!;
+    return s.scrollWidth - s.clientWidth;
+  });
+  expect(scroll, 'My events table scrolls at 1280 px').toBeLessThanOrEqual(0);
+});
