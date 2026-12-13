@@ -31,7 +31,7 @@ Every release is a reviewed PR from a staging branch into `main`, tagged on the 
 | `v1.0.0` | `160d9a3` | #262 (2026-12-10 13:30) | Final: F-11 attendance, F-12 summary, F-13 hardening | `s47a6b53b-00010-zxb`, then `s47a6b53b-00011-p9c` after the durability redeploy |
 | `v1.0.1` | `e278889` | #275 (2026-12-10 21:26) | Submitted release: change requests D-40 (started events show `Expired`) and D-41 (layout glitches G1 to G4, L6-O1, L6-O2, dates on one line, My events actions, Edit form load race) | `s47a6b53b-00012-ztd`, then `s47a6b53b-00013-wjh` after the durability redeploy |
 
-Merged PRs by base branch (from `gh pr list --state merged` on 2026-12-10, 11:00 UTC+7, 135 in total): sprint 1: 36, sprint 2: 12 plus 5 into feature branches, sprint 3: 11 plus 3 into feature branches, lab 5: 18, lab 6: 31, lab 7: 11, releases into `main`: 8. Merged after that count, on 2026-12-10: the release PRs #262 and #275, and #264, #265, #267, #269, #272, #273, #274 and #277 into `sprint-3-staging`.
+Merged PRs by base branch (from `gh pr list --state merged` on 2026-12-10, 11:00 UTC+7, 135 in total): sprint 1: 36, sprint 2: 12 plus 5 into feature branches, sprint 3: 11 plus 3 into feature branches, lab 5: 18, lab 6: 31, lab 7: 11, releases into `main`: 8. Merged after that count, on 2026-12-10: the release PRs #262 and #275, and #264, #265, #267, #269, #272, #273, #274, #277, #278 and #279 into `sprint-3-staging`.
 
 ## B.3 Two Issue and PR chains from different sprints
 

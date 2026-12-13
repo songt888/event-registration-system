@@ -22,7 +22,7 @@ No password, token, cookie, connection string or key appears in this PDF or its 
 | B | Engineering process and team evidence: release history, two Issue/PR chains, contributions, AI use | Issues, PRs, tags | B / A | {{pages:B}} |
 | C | Final requirements and verification traceability, with the full documents as appendices C1 to C17 | FR, BR, NFR, AC/TEST-01..150 | A / B | {{pages:C}} |
 | D | Final QA and Product Definition of Done: tests, CI, UAT, defects and debt, deployment, setup | TEST, UAT, D-xx | B / A | {{pages:D}} |
-| E | Demonstration video: access, release and length | `v1.0.1` | A / B | {{pages:E}} |
+| E | Demonstration video: access, release, length and timestamps | `v1.0.1` | A / B | {{pages:E}} |
 
 | Appendix | Document | Pages |
 |---|---|---|

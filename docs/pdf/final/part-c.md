@@ -12,6 +12,8 @@ The released behavior is described by the documents in appendices C1 to C17, rep
 - Decision log (C4, p. {{pages:C4}}): every approved change and rule decision, D-01 to D-41.
 - Traceability (C5, p. {{pages:C5}}) and the feature contracts with AC and STS (C6 to C17).
 
+Some status words in the appendices date from when the text was written and were not updated: "planned", "draft" or "No Sprint 2 test has run" in C1, C2, C3, C5, C11 and C13. They are not the final status. F-01 to F-13 are implemented, and the final result of every requirement on `v1.0.1` is in C.2 and C.3.
+
 | Change | What changed | Recorded | Verified by |
 |---|---|---|---|
 | CR-01 (Lab 7) | BR-10: no two ACTIVE registrations less than 120 minutes apart; 409 `TIME_CONFLICT` | SRS revision, F-04 contract 1.7, #133, #134 | TEST-57..61 |
@@ -31,7 +33,7 @@ One row per FR, BR and important NFR; the per-AC/TEST rows are in the traceabili
 | FR-02 Logout/revocation | F-01 | S1 | AC-04, AC-24 | TEST-04, TEST-24; `auth.int.test.ts`, `golden-journey.spec.ts` | PASS (3 tests), `v1.0.1 (e278889)` |
 | FR-03 Current-user identity | F-01 | S1 | AC-01, AC-03, AC-39 | TEST-01, TEST-03, TEST-39; `auth.int.test.ts` | PASS (3 tests), `v1.0.1 (e278889)` |
 | FR-04 Create DRAFT/publish own event | F-02 | S1 | AC-06..09, AC-25..26, AC-29..30, AC-35..36, AC-50 | TEST-06..09, TEST-25..26, TEST-29..30, TEST-35..36, TEST-50; `events.int.test.ts`, `events.service.unit.test.ts` | PASS (23 tests), `v1.0.1 (e278889)` |
-| FR-05 Published-event browse/detail | F-03; F-02 owns shared detail definition | S1 | AC-10..11, AC-38, AC-49 | TEST-10..11, TEST-38, TEST-49; `browse.spec.ts`, `events.int.test.ts` | PASS (5 tests), `v1.0.1 (e278889)` |
+| FR-05 Published-event browse/detail | F-03; F-02 owns shared detail definition | S1 | AC-10..11, AC-38, AC-49, AC-142 | TEST-10..11, TEST-38, TEST-49, TEST-142; `browse.spec.ts`, `events.int.test.ts`, `expired-event.spec.ts` | PASS (6 tests), `v1.0.1 (e278889)` |
 | FR-06 Register | F-04 | S1; CR-01 in Lab 7 | AC-12..16, AC-27..28, AC-43..44, AC-57..61 | TEST-12..16, TEST-27..28, TEST-43..44, TEST-57..61; `registrations.conflict.int.test.ts`, `registrations.int.test.ts`, `registrations.limits.int.test.ts`, `registrations.service.unit.test.ts`, `time-conflict.spec.ts` | PASS (15 tests), `v1.0.1 (e278889)` |
 | FR-07 Own registrations | F-05 | S1 | AC-17..18, AC-45..46 | TEST-17..18, TEST-45..46; `my-registrations.int.test.ts` | PASS (4 tests), `v1.0.1 (e278889)` |
 | FR-08 Organizer registration list | F-06 | S1 | AC-19..21, AC-47..48 | TEST-19..21, TEST-47..48; `event-registrations.int.test.ts` | PASS (5 tests), `v1.0.1 (e278889)` |
@@ -60,7 +62,7 @@ One row per FR, BR and important NFR; the per-AC/TEST rows are in the traceabili
 | NFR-06 Data survives restart | Foundation/persistence; F-11, F-13 and persisted S1 journeys | S1 local; Lab 5 deployed; S3 regression | No dedicated AC in current skeleton | TEST-125; `attendance.int.test.ts` | PASS (1 test), `v1.0.1 (e278889)` |
 | NFR-07 Server validation/uniform safe errors | F-01, F-02, F-04; every API feature | S1; regress S2/S3 | AC-02, AC-07, AC-13..14, AC-16, AC-18, AC-26..30, AC-35..36, AC-41, AC-44, AC-46, AC-48, AC-51, AC-74, AC-82..88, AC-95 | TEST-02, TEST-07, TEST-13..14, TEST-16, TEST-18, TEST-26..30, TEST-35..36, TEST-41, TEST-44, TEST-46, TEST-48, TEST-51, TEST-74, TEST-82..88, TEST-95; `auth.int.test.ts`, `event-registrations.int.test.ts`, `events.int.test.ts`, `events.manage.int.test.ts`, `events.service.unit.test.ts`, `my-registrations.int.test.ts`, `registration-deadline.int.test.ts`, `registration-deadline.spec.ts`, `registrations.cancel.int.test.ts`, `registrations.int.test.ts`, `registrations.limits.int.test.ts`, `registrations.service.unit.test.ts` | PASS (76 tests), `v1.0.1 (e278889)` |
 | NFR-08 README setup in <= 10 commands | Foundation/README: Issue #3 and its fresh-clone review | S1 | No dedicated AC in current skeleton | by hand: see Part D | PASS, `v1.0.1 (e278889)` |
-| NFR-09 Five S1 screens: loading/empty/error | F-02, F-03, F-04, F-05, F-06; F-13 hardening | S1; S3 hardening/regression | AC-11, AC-141, AC-143, AC-147 | TEST-11, TEST-141, TEST-143, TEST-147; `browse.spec.ts`, `layout-glitches.spec.ts`, `table-fit.spec.ts`; by hand: TEST-141 | PASS (4 tests), `v1.0.1 (e278889)` |
+| NFR-09 Five S1 screens: loading/empty/error | F-02, F-03, F-04, F-05, F-06; F-13 hardening | S1; S3 hardening/regression | AC-11, AC-141, AC-143..150 | TEST-11, TEST-141, TEST-143..150; `browse.spec.ts`, `layout-glitches.spec.ts`, `manage-event.spec.ts`, `table-fit.spec.ts`; by hand: TEST-141 | PASS (9 tests), `v1.0.1 (e278889)` |
 
 ## C.3 Non-functional results against their targets
 

@@ -46,7 +46,7 @@ The same journeys on the submitted `v1.0.1`. The screenshots below were taken on
 | J4 | E-E-4 (ownership and session: 403, 403, 403, 401); Est UAT-03 and UAT-12 ("You do not have access to this") | PASS |
 | J5 | the E-E check-in on `v1.0.1` read back unchanged after a redeploy (revision `s47a6b53b-00013-wjh`) and after a cold start (D.5) | PASS |
 
-Run on 2026-12-10, 16:23 to 16:27 (UTC+7), revision `s47a6b53b-00011-p9c`, synthetic event "Demo J1 20261210-1623" (2 places, starts 17:15, so check-in was open, D-36). The event was cancelled after the run. Screens at 1280 × 800; the orange outline in Figures A.2 and A.9 was added to mark the row.
+Figures A.1 to A.9 and the API excerpts A.10 come from the `v1.0.0` run on 2026-12-10, 16:23 to 16:27 (UTC+7), revision `s47a6b53b-00011-p9c`, synthetic event "Demo J1 20261210-1623" (2 places, starts 17:15, so check-in was open, D-36). The event was cancelled after the run. Screens at 1280 × 800; the orange outline in Figures A.2 and A.9 was added to mark the row.
 
 ![Figure A.1](img/j1-1-create.jpg)
 
