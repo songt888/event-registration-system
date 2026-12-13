@@ -1,4 +1,4 @@
-<!-- Final Delivery PDF front matter (S3-11 #252). Values marked [v1.0.0] come from the final release (S3-09 #250); [video] from Part E. The Pages column is filled by build.py. -->
+<!-- Final Delivery PDF front matter (S3-11 #252). Release values come from the submitted release v1.0.1 (S3-13 #271, PR #278); the video values from Part E. The Pages column is filled by build.py. -->
 
 # CPE 334 Final Project Delivery: Event Registration and Attendance System
 
@@ -8,9 +8,9 @@ Team EN-009_P3, section &lt;section&gt;. Theme 3: organizers publish events with
 |---|---|
 | Students | Kirakit Kingkaew 67070503460 (A), Nattakit Prasertsak 67070503413 (B) |
 | Repository | https://github.com/songt888/event-registration-system |
-| Submitted release | tag `v1.0.0` on merge commit `160d9a3` (release PR #262) |
-| Deployed URL and version | https://s47a6b53b-4d7hbszvwq-as.a.run.app, Cloud Run revision `s47a6b53b-00011-p9c` serving `v1.0.0` (image built from `160d9a3`) |
-| Demonstration video | [video] |
+| Submitted release | tag `v1.0.1` on merge commit `e278889` (release PR #275); it follows `v1.0.0` (`160d9a3`, #262) with the change requests D-40 and D-41 |
+| Deployed URL and version | https://s47a6b53b-4d7hbszvwq-as.a.run.app, Cloud Run revision `s47a6b53b-00013-wjh` serving `v1.0.1` (image built from `e278889`) |
+| Demonstration video | https://youtu.be/OReQIXAwq68 (YouTube, unlisted, 3:56) |
 
 No password, token, cookie, connection string or key appears in this PDF or its figures. Accounts are named by label only; all data is synthetic. Safe test accounts are given through the private course handoff and the local seed procedure (Part D).
 
@@ -20,9 +20,9 @@ No password, token, cookie, connection string or key appears in this PDF or its 
 |---|---|---|---|---|
 | A | Final working product: completion table, demonstrations of persistence, a rule rejection and access restrictions | F-01..F-13, FR-01..FR-15, BR-01..BR-10 | A / B | {{pages:A}} |
 | B | Engineering process and team evidence: release history, two Issue/PR chains, contributions, AI use | Issues, PRs, tags | B / A | {{pages:B}} |
-| C | Final requirements and verification traceability, with the full documents as appendices C1 to C17 | FR, BR, NFR, AC/TEST-01..141 | A / B | {{pages:C}} |
+| C | Final requirements and verification traceability, with the full documents as appendices C1 to C17 | FR, BR, NFR, AC/TEST-01..150 | A / B | {{pages:C}} |
 | D | Final QA and Product Definition of Done: tests, CI, UAT, defects and debt, deployment, setup | TEST, UAT, D-xx | B / A | {{pages:D}} |
-| E | Demonstration video: access, release and timestamps | `v1.0.0` | A / B | {{pages:E}} |
+| E | Demonstration video: access, release and length | `v1.0.1` | A / B | {{pages:E}} |
 
 | Appendix | Document | Pages |
 |---|---|---|

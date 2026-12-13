@@ -22,7 +22,7 @@ Every release is a reviewed PR from a staging branch into `main`, tagged on the 
 | Tag | Commit | Release PR (merged) | Content | Cloud Run revision |
 |---|---|---|---|---|
 | `v0.1.0-sprint1` | `12dcd3c` | #79 (2026-11-08 13:07) | Sprint 1: F-01 to F-06 | not deployed (D1 had no cloud) |
-| `v0.1.1-lab5` | `d9cf666` | #105, #110 (2026-11-21 15:40) | Lab 5: Docker image, CI, first deploy | [check] |
+| `v0.1.1-lab5` | `d9cf666` | #105, #110 (2026-11-21 15:40) | Lab 5: Docker image, CI, first deploy | none: deploy run 44885988467 stopped at the settings check, no cloud change; first revision with `v0.1.2-lab5` |
 | `v0.1.2-lab5` | `04e8590` | #113 (2026-11-21 16:50) | Lab 5: portal `deploy.yml` pipeline | `s47a6b53b-00005-5l7` |
 | `v0.1.3-lab6` | `502d2a6` | #181 (2026-11-26 23:23) | Lab 6: UAT defect fixes | `s47a6b53b-00006-7bv` |
 | `v0.2.0-lab7` | `861f01f` | #193 (2026-11-27 12:58) | Lab 7: CR-01, BR-10 `TIME_CONFLICT` | `s47a6b53b-00007-mkk` |
