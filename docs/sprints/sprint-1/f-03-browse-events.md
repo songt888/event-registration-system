@@ -13,6 +13,7 @@ Sources: `docs/srs.md` (FR-05, NFR-01, NFR-07, NFR-09), `docs/decisions.md` (D-0
 | NFR-09 | The Events screen and the Event detail screen show loading, empty (list only) and error states. |
 | D-07 | Only PUBLISHED events are listed (from Sprint 2 CLOSED events too, D-34). |
 | D-13 | DRAFT visibility on the detail endpoint follows F-02 (404 `EVENT_NOT_FOUND` for everyone except the owner). |
+| D-40 | From v1.0.1 (#266): an event whose `startsAt` has passed shows "Expired" instead of "Full" or "N of C places left" (AC-142). |
 
 No BR is owned by F-03. BR-02..BR-04 (registration rules) belong to F-04.
 
@@ -50,10 +51,10 @@ Identity comes only from the session cookie. The list is the same for every sign
 ## 6. UI behavior
 | Screen | Route | Behavior |
 |---|---|---|
-| Events | `/events` | Loading: "Loading events...". Empty: "No published events yet". Error: the API `error.message` in an alert; 401 redirects to `/login`. Each row shows the title (link to `/events/:id`), the start time in the browser's local time, the location and "N of C places left"; when `remainingPlaces` is 0 the row shows "Full". |
-| Event detail | `/events/:id` | Loading: "Loading event...". Error: 404 shows "Not found"; other errors show the API `error.message`; 401 redirects to `/login`. Shows title, description, location, local start time and "N of C places left" (or "Full"). The description keeps its line breaks (AC-66). |
+| Events | `/events` | Loading: "Loading events...". Empty: "No published events yet". Error: the API `error.message` in an alert; 401 redirects to `/login`. Each row shows the title (link to `/events/:id`), the start time in the browser's local time, the location and "N of C places left"; when `remainingPlaces` is 0 the row shows "Full". From v1.0.1 (D-40, AC-142): when `startsAt` is at or before the browser's current time, the row shows "Expired" instead, whatever `remainingPlaces` is. |
+| Event detail | `/events/:id` | Loading: "Loading event...". Error: 404 shows "Not found"; other errors show the API `error.message`; 401 redirects to `/login`. Shows title, description, location, local start time and "N of C places left" (or "Full", or "Expired" once the start time has passed, AC-142). The description keeps its line breaks (AC-66). |
 
-Shared states follow system SDS 3.2. The UI shows the value from the API; it never computes `remainingPlaces` itself.
+Shared states follow system SDS 3.2. The UI shows the value from the API; it never computes `remainingPlaces` itself. "Expired" is a display label only: the UI compares `startsAt` with the browser's clock, and the server still decides registration (F-04 AC-28, 409 `EVENT_STARTED`).
 
 ## 7. API
 ### `GET /api/events`
@@ -100,6 +101,7 @@ Defined by the F-02 contract (#18). Not redefined here.
 | AC-11 | When `GET /api/events` returns an empty list, the Events screen shows "No published events yet" and no event rows. | FR-05, NFR-09 |
 | AC-38 | `GET /api/events` without a session cookie, with a cookie whose token matches no session, with the cookie of an expired session (`expiresAt <= now`), or with the cookie of a logged-out session, returns 401 `UNAUTHENTICATED` and the body contains no event data. | NFR-01, FR-05 |
 | AC-66 | On the Event detail screen, a description saved with line breaks is shown with each line on its own line. | FR-05 UI; Lab 6 enhancement #144 (L6-14) |
+| AC-142 | On the Events screen and the Event detail screen, an event whose `startsAt` is at or before the current time shows "Expired" and neither "Full" nor "N of C places left", whether it is full or not. An event that has not started keeps "Full" when `remainingPlaces` is 0 and "N of C places left" otherwise. | FR-05 UI; D-40; v1.0.1 change request (#266) |
 
 AC-38 is new: no existing AC covered an unauthenticated request to the event list (AC-03 covers `/api/me`, AC-09 covers `POST /api/events`).
 
@@ -110,9 +112,10 @@ AC-38 is new: no existing AC covered an unauthenticated request to the event lis
 | TEST-11 | AC-11 | E2E UI (Playwright, `DATABASE_URL_E2E`) | Seeded database; log in through the UI as a seeded participant. Replace only the `GET /api/events` response with `{ "events": [] }` (Playwright `page.route`), since the seeded database always has PUBLISHED events. | Open `/events`. | "No published events yet" is visible; no event row is rendered. |
 | TEST-38 | AC-38 | API + DB integration (Vitest + Supertest, `DATABASE_URL_TEST`) | Insert directly: organizer O, participant P1, one PUBLISHED event owned by O, and a `Session` row for P1 with `tokenHash` = SHA-256 of a known token T and `expiresAt` in the past (system SDS 6, D-08). | (a) `GET /api/events` with no cookie. (b) `GET /api/events` with a session cookie holding a random token that has no `Session` row. (c) `GET /api/events` with a session cookie holding T. (d) Log in as P1, log out, then `GET /api/events` with the old cookie. | All four 401 with `error.code` `UNAUTHENTICATED`; the body has no `events` field. |
 | TEST-66 | AC-66 | E2E UI (Playwright, `DATABASE_URL_E2E`), L6-14 #163 | Seeded database; an organizer saves a draft whose description is `line one`, `line two`, `line three` on three lines. | Open the draft's event page. | The description element's rendered text has the three lines separated by line breaks (`innerText` contains `line one\nline two\nline three`) and is three lines tall. Red on `04e8590`, where the three lines render as one. |
+| TEST-142 | AC-142 | E2E UI (Playwright, `DATABASE_URL_E2E`) | Seeded database; log in through the UI as a seeded participant. Replace only the `GET /api/events` response (Playwright `page.route`) with four events: started and full, started with places left, not started and full, not started with places left. A started event cannot be created through the API (BR-09), so the list is mocked, like TEST-11. Then replace `GET /api/events/:id` for the started full event. | Open `/events`; then open the started full event. | Both started cards show "Expired" and neither shows "Full" or "places left"; the not-started full card shows "Full"; the not-started open card shows "N of C places left". The detail screen of the started full event shows "Expired" and not "Full". |
 
 Test names start with their IDs, for example `TEST-10 AC-10 lists only PUBLISHED events with remaining places`.
-TEST-11 is UI-only coverage with a mocked API response; evidence must label it so. The real API and database behavior of the list is covered by TEST-10.
+TEST-11 and TEST-142 are UI-only coverage with a mocked API response; evidence must label them so. The real API and database behavior of the list is covered by TEST-10.
 The loading and error states of both screens (NFR-09) are checked by hand in the 9.4 QA run checklist in `docs/evidence/`, not by an automated test.
 
 ## 12. Definition of Done (F-03)
@@ -130,3 +133,4 @@ The Sprint 1 Definition of Done (F-01 contract, #17) applies. For F-03 in additi
 | 1.1 | 2026-11-08 | D-15 (Issue #73): the Events screen shows each event as a card (CD case) instead of a table row; the fields, the title link to `/events/:id`, the loading, empty and error texts and every AC are unchanged. "Row" in sections 1 and 6 reads as "card" | B (stickkersz) | A (songt888) |
 | 1.2 | 2026-11-26 | Lab 6 UAT: AC-66/TEST-66 (enhancement #144): the event page keeps the description's line breaks. Committed before the RED test (L6-14 #163) | B (stickkersz), with Claude Code | A (songt888) |
 | 1.3 | 2026-11-27 | Sprint 2 F-08 (#200, `docs/sprints/sprint-2/f-08-manage-event.md`): the list also returns CLOSED events with their status, and never CANCELLED ones (D-34); detail visibility follows F-02 1.6. AC-10 and TEST-10 are unchanged (Sprint 1 has no CLOSED event); the new cases are F-08 AC-97, AC-99 and AC-106. Planned; implemented in S2-04 | B (stickkersz), with Claude Code | A (songt888) |
+| 1.4 | 2026-12-10 | v1.0.1 change request (#266): D-40, AC-142 and TEST-142. A started event shows "Expired" instead of "Full" or the places text on the Events and Event detail screens; the API and every other AC are unchanged. Committed before the RED test | A (songt888), with Claude Code | B (stickkersz) |

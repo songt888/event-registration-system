@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { api, ApiError } from './api';
+import { api, ApiError, dateTime } from './api';
 
 export type EventPayload = {
   id: string;
@@ -97,19 +97,22 @@ export function MyEventsPage() {
                   <td>
                     <Link to={`/events/${e.id}`}>{e.title}</Link>
                   </td>
-                  <td>{new Date(e.startsAt).toLocaleString()}</td>
-                  <td>{e.registrationDeadline ? new Date(e.registrationDeadline).toLocaleString() : ''}</td>
+                  <td className="date">{dateTime(e.startsAt)}</td>
+                  <td className="date">{e.registrationDeadline ? dateTime(e.registrationDeadline) : ''}</td>
                   <td>{e.location}</td>
                   <td>
                     {e.remainingPlaces} of {e.capacity}
                   </td>
                   <td><span className={`led led-${e.status.toLowerCase()}`}>{e.status}</span></td>
                   <td className="actions">
+                    <div className="act-links">
                     <Link to={`/organizer/events/${e.id}/registrations`}>Registrations</Link>{' '}
                     <Link to={`/organizer/events/${e.id}/attendance`}>Attendance</Link>{' '}
                     {(e.status === 'DRAFT' || e.status === 'PUBLISHED') && upcoming(e) && (
                       <Link to={`/organizer/events/${e.id}/edit`}>Edit</Link>
-                    )}{' '}
+                    )}
+                    </div>
+                    <div className="act-buttons">
                     {e.status === 'DRAFT' && (
                       <button onClick={() => act(e.id, 'publish')} disabled={publishing === e.id}>
                         {publishing === e.id ? 'Publishing...' : 'Publish'}
@@ -130,6 +133,7 @@ export function MyEventsPage() {
                         Confirm cancel
                       </button>
                     )}
+                    </div>
                   </td>
                 </tr>
               ))}

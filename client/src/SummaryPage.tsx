@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { api, ApiError } from './api';
+import { api, ApiError, dateTime } from './api';
 
 // F-12 (FR-14): the owner's totals and one row per own event, exactly as GET /api/organizer/summary returns them.
 type Counts = { registered: number; checkedIn: number; notYetCheckedIn: number; noShow: number; cancelled: number };
@@ -39,6 +39,7 @@ export function SummaryPage() {
       {data.events.length === 0 ? (
         <p>No events yet.</p>
       ) : (
+        <div className="table-scroll">
         <table aria-label="Events">
           <thead>
             <tr>
@@ -47,7 +48,7 @@ export function SummaryPage() {
               <th>Starts</th>
               <th>Remaining places</th>
               {LABELS.map(([key, label]) => (
-                <th key={key}>{label}</th>
+                <th key={key} className={key === 'noShow' ? 'one-line' : undefined}>{label}</th>
               ))}
             </tr>
           </thead>
@@ -56,7 +57,7 @@ export function SummaryPage() {
               <tr key={e.id}>
                 <td>{e.title}</td>
                 <td><span className={`led led-${e.status.toLowerCase()}`}>{e.status}</span></td>
-                <td>{new Date(e.startsAt).toLocaleString()}</td>
+                <td className="date">{dateTime(e.startsAt)}</td>
                 <td>{e.remainingPlaces}</td>
                 {LABELS.map(([key]) => (
                   <td key={key}>{e[key]}</td>
@@ -65,6 +66,7 @@ export function SummaryPage() {
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </main>
   );

@@ -5,7 +5,10 @@ import { useAuth } from './auth';
 import { play } from './sound';
 import type { EventPayload } from './MyEventsPage';
 
-const places = (e: EventPayload) => (e.remainingPlaces === 0 ? 'Full' : `${e.remainingPlaces} of ${e.capacity} places left`);
+// D-40, AC-142: a started event reads "Expired" (display only; the server still rejects with EVENT_STARTED).
+const expired = (e: EventPayload) => new Date(e.startsAt).getTime() <= Date.now();
+const places = (e: EventPayload) =>
+  expired(e) ? 'Expired' : e.remainingPlaces === 0 ? 'Full' : `${e.remainingPlaces} of ${e.capacity} places left`;
 
 // Capacity: segmented installer bar (decorative) beside the unchanged text.
 function Places({ e }: { e: EventPayload }) {
@@ -14,7 +17,7 @@ function Places({ e }: { e: EventPayload }) {
       <div className="bar" aria-hidden="true">
         <span style={{ width: `${(e.remainingPlaces / e.capacity) * 100}%` }} />
       </div>
-      <p className={e.remainingPlaces === 0 ? 'full' : undefined}>{places(e)}</p>
+      <p className={expired(e) || e.remainingPlaces === 0 ? 'full' : undefined}>{places(e)}</p>
     </div>
   );
 }

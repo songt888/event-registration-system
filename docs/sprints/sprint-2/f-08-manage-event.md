@@ -176,6 +176,7 @@ New codes for system SDS 4.2 (409): `EVENT_NOT_EDITABLE`, `EVENT_HAS_REGISTRATIO
 - **AC-107** In the UI a capacity below the registered count shows "Capacity cannot be lower than the number of registered participants." and keeps the typed values.
 - **AC-108** After the owner cancels an event, the participant's `GET /api/registrations/mine` shows that registration with status CANCELLED (cross-feature with F-05, F-07).
 - **AC-109** After a cancel, the owner's roster `GET /api/events/:id/registrations` still returns 200 with the registrations, now CANCELLED; another organizer gets 404 `EVENT_NOT_FOUND` for the cancelled event, as for a DRAFT.
+- **AC-148** (D-41, v1.0.1) In the UI the Edit form loads the event once into the fields: a load answer that arrives after the form stopped waiting for it (a repeated or superseded request) never overwrites what the owner typed, so a save sends the typed values.
 
 ## 11. Software test specification (STS)
 API tests use Vitest and Supertest on the real PostgreSQL test database (`DATABASE_URL_TEST`, D-14); service tests pass a fixed `now`. Every error case asserts the status, the shared shape with `code` and `message` only (plus `details` for 400 `VALIDATION_ERROR`), and compares the relevant rows before and after. Fixtures: organizer O (owner), organizer O2, participants P1 to P3; `T` = now + 7 days on a whole minute.
@@ -202,6 +203,7 @@ API tests use Vitest and Supertest on the real PostgreSQL test database (`DATABA
 | TEST-107 | E2E | an event with 2 ACTIVE registrations; Organizer One sets capacity 1 in Edit and saves | the alert shows the `CAPACITY_BELOW_ACTIVE` message; the form keeps capacity 1 and the other values |
 | TEST-108 | API + DB | P1 holds an ACTIVE registration; O cancels the event; P1 calls `GET /api/registrations/mine` | the row has status CANCELLED and `cancelledAt` |
 | TEST-109 | API + DB | O cancels an event with 2 ACTIVE registrations; O and O2 call the roster | O: 200 with both rows CANCELLED; O2: 404 `EVENT_NOT_FOUND` (a CANCELLED event is hidden from non-owners, like a DRAFT) |
+| TEST-148 | E2E | Organizer One opens Edit on an event; the first `GET /api/events/:id` answer is held back 1.5 s, later ones pass at once (React StrictMode in development sends the load twice); the owner types a new capacity after the form shows the title, waits 2 s, saves | AC-148: the typed capacity is still in the field and the save succeeds (My events shows it). Red on the old code: the late answer puts the stored capacity back |
 
 Red: TEST-90 to TEST-103 and TEST-108, TEST-109 are committed alone and run on the code after S2-02 (the schema exists, the routes do not), so they fail on the missing behavior (404 route or wrong code), not on a compile error. TEST-105 to TEST-107 are E2E and are red against the same code. TEST-104 is committed with them as a regression check and is expected to pass before the F-08 implementation, because the publish handler already returns 409 `ALREADY_PUBLISHED` for an owner's non-DRAFT event.
 
@@ -216,3 +218,4 @@ Red: TEST-90 to TEST-103 and TEST-108, TEST-109 are committed alone and run on t
 | Version | Date | Change | Author | Reviewer |
 |---|---|---|---|---|
 | 1.0 | 2026-11-27 | First F-08 contract (#200): edit, capacity floor under the lock, `startsAt` rule and deadline re-check, close, cancel with cascade (no time limit, D-34), owner-only, UI; AC-90 to AC-109, TEST-90 to TEST-109; codes for the refused moves D-34 leaves unnamed, as agreed on #200 | B (stickkersz), drafted with Claude Code | A (songt888) on the PR |
+| 1.1 | 2026-12-10 | After the `v1.0.0` release (D-41, #268): AC-148 and TEST-148 for the Edit form load race that made TEST-105 and TEST-107 fail at random (a late load answer overwrote typed values) | B (stickkersz) | A (songt888) |

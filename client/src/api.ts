@@ -41,3 +41,7 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
   }
   return data as T;
 }
+
+// D-41 (AC-143): one short date format for the list tables, e.g. "25 Nov 2026, 10:00" in the browser's time zone.
+export const dateTime = (iso: string) =>
+  new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
